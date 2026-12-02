@@ -7,7 +7,9 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"hash/fnv"
 	"net/http"
+	"strconv"
 	"strings"
 	"time"
 
@@ -24,6 +26,28 @@ func (s *Server) gkeNodeNameAPI() pkghttp.MetadataHandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) (any, error) {
 		return s.opts.NodeName, nil
 	}
+}
+
+func (s *Server) gkeInstanceZoneAPI() pkghttp.MetadataHandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) (any, error) {
+		return instanceZone(s.opts.NumericProjectID, s.opts.Zone), nil
+	}
+}
+
+func (s *Server) gkeInstanceIDAPI() pkghttp.MetadataHandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) (any, error) {
+		return instanceID(s.opts.NodeName), nil
+	}
+}
+
+func instanceZone(numericProjectID, zone string) string {
+	return fmt.Sprintf("projects/%s/zones/%s", numericProjectID, zone)
+}
+
+func instanceID(nodeName string) string {
+	h := fnv.New64a()
+	h.Write([]byte(nodeName))
+	return strconv.FormatUint(h.Sum64(), 10)
 }
 
 func (s *Server) gkeProjectIDAPI() pkghttp.MetadataHandlerFunc {

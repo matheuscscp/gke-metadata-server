@@ -56,6 +56,7 @@ type (
 		MetricsRegistry      *prometheus.Registry
 		ProjectID            string
 		NumericProjectID     string
+		Zone                 string
 		WorkloadIdentityPool string
 		RoutingMode          string
 		PodLookup            PodLookupOptions
@@ -95,6 +96,8 @@ type (
 
 const (
 	gkeNodeNameAPI               = "/computeMetadata/v1/instance/name"
+	gkeInstanceZoneAPI           = "/computeMetadata/v1/instance/zone"
+	gkeInstanceIDAPI             = "/computeMetadata/v1/instance/id"
 	gkeProjectIDAPI              = "/computeMetadata/v1/project/project-id"
 	gkeNumericProjectIDAPI       = "/computeMetadata/v1/project/numeric-project-id"
 	gkeServiceAccountsDirectory  = "/computeMetadata/v1/instance/service-accounts/$service_account"
@@ -183,6 +186,10 @@ func New(ctx context.Context, opts ServerOptions) *Server {
 
 	// setup metadata handlers
 	metadataHandler.HandleMetadata(gkeNodeNameAPI, s.gkeNodeNameAPI())
+	if opts.Zone != "" {
+		metadataHandler.HandleMetadata(gkeInstanceZoneAPI, s.gkeInstanceZoneAPI())
+		metadataHandler.HandleMetadata(gkeInstanceIDAPI, s.gkeInstanceIDAPI())
+	}
 	metadataHandler.HandleMetadata(gkeProjectIDAPI, s.gkeProjectIDAPI())
 	metadataHandler.HandleMetadata(gkeNumericProjectIDAPI, s.gkeNumericProjectIDAPI())
 	metadataHandler.HandleDirectory(gkeServiceAccountsDirectory, s.listPodGoogleServiceAccounts)

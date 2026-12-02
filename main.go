@@ -55,6 +55,7 @@ func main() {
 		serverPort                          int
 		healthPort                          int
 		projectID                           string
+		zone                                string
 		workloadIdentityProvider            string
 		watchPods                           bool
 		watchPodsResyncPeriod               time.Duration
@@ -84,6 +85,8 @@ func main() {
 		"Network address where the health server must listen on")
 	flags.StringVar(&projectID, "project-id", "",
 		"Project ID of the GCP project where the GCP Workload Identity Provider is configured")
+	flags.StringVar(&zone, "zone", "",
+		"Optional GCP zone to report for the instance. When set, the /computeMetadata/v1/instance/zone and /computeMetadata/v1/instance/id APIs are served (some clients, e.g. Fluent Bit's stackdriver output, require them)")
 	flags.StringVar(&workloadIdentityProvider, "workload-identity-provider", "",
 		"Mandatory fully-qualified resource name of the GCP Workload Identity Provider (projects/<project_number>/locations/global/workloadIdentityPools/<pool_name>/providers/<provider_name>)")
 	flags.BoolVar(&watchPods, "watch-pods", false,
@@ -349,6 +352,7 @@ func main() {
 		MetricsRegistry:      metricsRegistry,
 		ProjectID:            projectID,
 		NumericProjectID:     numericProjectID,
+		Zone:                 zone,
 		WorkloadIdentityPool: workloadIdentityPool,
 		RoutingMode:          routingMode,
 		Attestation:          attestationLookuper,
