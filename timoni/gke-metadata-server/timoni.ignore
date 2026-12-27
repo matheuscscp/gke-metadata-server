@@ -13,4 +13,4 @@ go.sum
 *_tool.cue
 debug_values.cue
 
-config.tpl.cue
+config.cue.tpl
