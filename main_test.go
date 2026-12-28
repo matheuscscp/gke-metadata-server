@@ -509,11 +509,12 @@ func checkHostNotRedirected(t *testing.T, nodeSelector string) {
 	require.NoError(t, err, string(b))
 	node := strings.TrimSpace(string(b))
 
-	b, _ = exec.Command(
+	b, err = exec.Command(
 		"docker", "exec", node,
 		"curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "--max-time", "10",
 		"-H", "Metadata-Flavor: Google",
 		"http://169.254.169.254/computeMetadata/v1/instance/service-accounts/default/email").CombinedOutput()
+	require.NoError(t, err, string(b))
 	require.Equal(t, "204", strings.TrimSpace(string(b)),
 		"a host process on %s must reach the --test-proxy-upstream marker server directly, not the emulator", node)
 }

@@ -101,6 +101,9 @@ func selfCgroupID() (uint64, error) {
 	return st.Ino, nil
 }
 
+// SelfCgroupDir returns the cgroup v2 directory of the calling process,
+// resolved from the unified hierarchy entry in /proc/self/cgroup and joined
+// with attestation.CgroupV2Mount. Only cgroup v2 is supported.
 func SelfCgroupDir() (string, error) {
 	f, err := os.Open("/proc/self/cgroup")
 	if err != nil {
