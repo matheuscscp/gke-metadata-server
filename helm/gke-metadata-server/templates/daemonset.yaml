@@ -66,6 +66,9 @@ spec:
         args:
         - --project-id={{ .Values.config.projectID }}
         - --workload-identity-provider={{ .Values.config.workloadIdentityProvider }}
+        {{- if .Values.config.zone }}
+        - --zone={{ .Values.config.zone }}
+        {{- end }}
         {{- if .Values.config.serverPort }}
         - --server-port={{ .Values.config.serverPort }}
         {{- end }}

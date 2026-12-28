@@ -8,6 +8,9 @@
 config:
   # Mandatory GCP project ID.
   projectID: ""
+  # Optional GCP zone reported for the instance. When set, the instance zone and id
+  # metadata APIs are served (required by some applications).
+  zone: ""
   # Mandatory fully-qualified name of the GCP Workload Identity Provider.
   # This full name can be retrieved on the Google Cloud Console webpage for the provider.
   # Must match the pattern: projects/<gcp_project_number>/locations/global/workloadIdentityPools/<pool_name>/providers/<provider_name>

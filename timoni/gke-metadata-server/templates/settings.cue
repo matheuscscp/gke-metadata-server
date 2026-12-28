@@ -12,6 +12,10 @@ import (
 	// projectID is the mandatory GCP project ID.
 	projectID: string
 
+	// zone is the optional GCP zone reported for the instance. When set, the
+	// instance zone and id metadata APIs are served.
+	zone?: string
+
 	// workloadIdentityProvider is the mandatory fully-qualified name of the GCP Workload Identity Provider.
 	// This full name can be retrieved on the Google Cloud Console webpage for the provider.
 	workloadIdentityProvider: string & =~"^projects/\\d+/locations/global/workloadIdentityPools/[^/]+/providers/[^/]+$"

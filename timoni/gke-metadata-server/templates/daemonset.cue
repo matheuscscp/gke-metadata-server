@@ -72,6 +72,9 @@ import (
 					args: [
 						"--project-id=\(#config.settings.projectID)",
 						"--workload-identity-provider=\(#config.settings.workloadIdentityProvider)",
+						if #config.settings.zone != _|_ {
+							"--zone=\(#config.settings.zone)"
+						}
 						if #config.settings.logLevel != _|_ {
 							"--log-level=\(#config.settings.logLevel)"
 						}
