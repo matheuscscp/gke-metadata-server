@@ -82,11 +82,9 @@ func (p *Provider) addServiceAccount(ref *serviceaccounts.Reference, podCount in
 	p.serviceAccounts[sa.Reference] = sa
 	p.numTokens.Inc()
 
-	p.wg.Add(1)
-	go func() {
-		defer p.wg.Done()
+	p.wg.Go(func() {
 		p.cacheTokens(sa)
-	}()
+	})
 
 	return sa
 }

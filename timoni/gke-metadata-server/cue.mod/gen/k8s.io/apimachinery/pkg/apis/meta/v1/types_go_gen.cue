@@ -25,6 +25,7 @@ import (
 //
 // +k8s:deepcopy-gen=false
 #TypeMeta: {
+
 	// Kind is a string value representing the REST resource this object represents.
 	// Servers may infer this from the endpoint the client submits requests to.
 	// Cannot be updated.
@@ -44,6 +45,7 @@ import (
 // ListMeta describes metadata that synthetic resources must have, including lists and
 // various status objects. A resource may have only one of {ObjectMeta, ListMeta}.
 #ListMeta: {
+
 	// Deprecated: selfLink is a legacy read-only field that is no longer populated by the system.
 	// +optional
 	selfLink?: string @go(SelfLink) @protobuf(1,bytes,opt)
@@ -93,6 +95,7 @@ import (
 // ShardInfo describes the shard selector that was applied to produce a list response.
 // Its presence on a list response indicates the list is a filtered subset.
 #ShardInfo: {
+
 	// selector is the shard selector string from the request, echoed back so clients
 	// can verify which shard they received and merge responses from multiple shards.
 	// +required
@@ -107,6 +110,7 @@ import (
 // ObjectMeta is metadata that all persisted resources must have, which includes all objects
 // users must create.
 #ObjectMeta: {
+
 	// Name must be unique within a namespace. Is required when creating resources, although
 	// some resources may allow a client to request the generation of an appropriate name
 	// automatically. Name is primarily intended for creation idempotence and configuration
@@ -289,6 +293,7 @@ import (
 // be cluster-scoped, so there is no namespace field.
 // +structType=atomic
 #OwnerReference: {
+
 	// API version of the referent.
 	apiVersion: string @go(APIVersion) @protobuf(5,bytes,opt)
 
@@ -483,7 +488,7 @@ import (
 
 #enumResourceVersionMatch:
 	#ResourceVersionMatchNotOlderThan |
-	#ResourceVersionMatchExact
+		#ResourceVersionMatchExact
 
 // ResourceVersionMatchNotOlderThan matches data at least as new as the provided
 // resourceVersion.
@@ -512,8 +517,8 @@ import (
 
 #enumDeletionPropagation:
 	#DeletePropagationOrphan |
-	#DeletePropagationBackground |
-	#DeletePropagationForeground
+		#DeletePropagationBackground |
+		#DeletePropagationForeground
 
 // Orphans the dependents.
 #DeletePropagationOrphan: #DeletionPropagation & "Orphan"
@@ -763,6 +768,7 @@ import (
 
 // Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.
 #Preconditions: {
+
 	// Specifies the target UID.
 	// +optional
 	uid?: types.#UID @go(UID,*types.UID) @protobuf(1,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
@@ -817,6 +823,7 @@ import (
 // and should assume that any attribute may be empty, invalid, or under
 // defined.
 #StatusDetails: {
+
 	// The name attribute of the resource associated with the status StatusReason
 	// (when there is a single name which can be described).
 	// +optional
@@ -862,25 +869,25 @@ import (
 
 #enumStatusReason:
 	#StatusReasonUnknown |
-	#StatusReasonUnauthorized |
-	#StatusReasonForbidden |
-	#StatusReasonNotFound |
-	#StatusReasonAlreadyExists |
-	#StatusReasonConflict |
-	#StatusReasonGone |
-	#StatusReasonInvalid |
-	#StatusReasonServerTimeout |
-	#StatusReasonStoreReadError |
-	#StatusReasonTimeout |
-	#StatusReasonTooManyRequests |
-	#StatusReasonBadRequest |
-	#StatusReasonMethodNotAllowed |
-	#StatusReasonNotAcceptable |
-	#StatusReasonRequestEntityTooLarge |
-	#StatusReasonUnsupportedMediaType |
-	#StatusReasonInternalError |
-	#StatusReasonExpired |
-	#StatusReasonServiceUnavailable
+		#StatusReasonUnauthorized |
+		#StatusReasonForbidden |
+		#StatusReasonNotFound |
+		#StatusReasonAlreadyExists |
+		#StatusReasonConflict |
+		#StatusReasonGone |
+		#StatusReasonInvalid |
+		#StatusReasonServerTimeout |
+		#StatusReasonStoreReadError |
+		#StatusReasonTimeout |
+		#StatusReasonTooManyRequests |
+		#StatusReasonBadRequest |
+		#StatusReasonMethodNotAllowed |
+		#StatusReasonNotAcceptable |
+		#StatusReasonRequestEntityTooLarge |
+		#StatusReasonUnsupportedMediaType |
+		#StatusReasonInternalError |
+		#StatusReasonExpired |
+		#StatusReasonServiceUnavailable
 
 // StatusReasonUnknown means the server has declined to indicate a specific reason.
 // The details field may contain other information about this error.
@@ -1045,6 +1052,7 @@ import (
 // StatusCause provides more information about an api.Status failure, including
 // cases when multiple errors are encountered.
 #StatusCause: {
+
 	// A machine-readable description of the cause of the error. If this value is
 	// empty there is no information available.
 	// +optional
@@ -1075,18 +1083,18 @@ import (
 
 #enumCauseType:
 	#CauseTypeFieldValueNotFound |
-	#CauseTypeFieldValueRequired |
-	#CauseTypeFieldValueDuplicate |
-	#CauseTypeFieldValueInvalid |
-	#CauseTypeFieldValueNotSupported |
-	#CauseTypeForbidden |
-	#CauseTypeTooLong |
-	#CauseTypeTooMany |
-	#CauseTypeInternal |
-	#CauseTypeTypeInvalid |
-	#CauseTypeUnexpectedServerResponse |
-	#CauseTypeFieldManagerConflict |
-	#CauseTypeResourceVersionTooLarge
+		#CauseTypeFieldValueRequired |
+		#CauseTypeFieldValueDuplicate |
+		#CauseTypeFieldValueInvalid |
+		#CauseTypeFieldValueNotSupported |
+		#CauseTypeForbidden |
+		#CauseTypeTooLong |
+		#CauseTypeTooMany |
+		#CauseTypeInternal |
+		#CauseTypeTypeInvalid |
+		#CauseTypeUnexpectedServerResponse |
+		#CauseTypeFieldManagerConflict |
+		#CauseTypeResourceVersionTooLarge
 
 // CauseTypeFieldValueNotFound is used to report failure to find a requested value
 // (e.g. looking up an ID).
@@ -1221,6 +1229,7 @@ import (
 
 // ServerAddressByClientCIDR helps the client to determine the server address that they should use, depending on the clientCIDR that they match.
 #ServerAddressByClientCIDR: {
+
 	// The CIDR with which clients can match their IP to figure out the server address that they should use.
 	clientCIDR: string @go(ClientCIDR) @protobuf(1,bytes,opt)
 
@@ -1232,6 +1241,7 @@ import (
 // GroupVersion contains the "group/version" and "version" string of a version.
 // It is made a struct to keep extensibility.
 #GroupVersionForDiscovery: {
+
 	// groupVersion specifies the API group and version in the form "group/version"
 	groupVersion: string @go(GroupVersion) @protobuf(1,bytes,opt)
 
@@ -1242,6 +1252,7 @@ import (
 
 // APIResource specifies the name of a resource and whether it is namespaced.
 #APIResource: {
+
 	// name is the plural name of the resource.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
@@ -1310,6 +1321,7 @@ import (
 // RootPaths lists the paths available at root.
 // For example: "/healthz", "/apis".
 #RootPaths: {
+
 	// paths are the paths available at root.
 	// +listType=atomic
 	paths: [...string] @go(Paths,[]string) @protobuf(1,bytes,rep)
@@ -1323,6 +1335,7 @@ import (
 // label selector matches no objects.
 // +structType=atomic
 #LabelSelector: {
+
 	// matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
 	// map is equivalent to an element of matchExpressions, whose key field is "key", the
 	// operator is "In", and the values array contains only "value". The requirements are ANDed.
@@ -1338,6 +1351,7 @@ import (
 // A label selector requirement is a selector that contains values, a key, and an operator that
 // relates the key and values.
 #LabelSelectorRequirement: {
+
 	// key is the label key that the selector applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -1359,9 +1373,9 @@ import (
 
 #enumLabelSelectorOperator:
 	#LabelSelectorOpIn |
-	#LabelSelectorOpNotIn |
-	#LabelSelectorOpExists |
-	#LabelSelectorOpDoesNotExist
+		#LabelSelectorOpNotIn |
+		#LabelSelectorOpExists |
+		#LabelSelectorOpDoesNotExist
 
 #LabelSelectorOpIn:           #LabelSelectorOperator & "In"
 #LabelSelectorOpNotIn:        #LabelSelectorOperator & "NotIn"
@@ -1371,6 +1385,7 @@ import (
 // FieldSelectorRequirement is a selector that contains values, a key, and an operator that
 // relates the key and values.
 #FieldSelectorRequirement: {
+
 	// key is the field selector key that the requirement applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -1392,9 +1407,9 @@ import (
 
 #enumFieldSelectorOperator:
 	#FieldSelectorOpIn |
-	#FieldSelectorOpNotIn |
-	#FieldSelectorOpExists |
-	#FieldSelectorOpDoesNotExist
+		#FieldSelectorOpNotIn |
+		#FieldSelectorOpExists |
+		#FieldSelectorOpDoesNotExist
 
 #FieldSelectorOpIn:           #FieldSelectorOperator & "In"
 #FieldSelectorOpNotIn:        #FieldSelectorOperator & "NotIn"
@@ -1404,6 +1419,7 @@ import (
 // ManagedFieldsEntry is a workflow-id, a FieldSet and the group version of the resource
 // that the fieldset applies to.
 #ManagedFieldsEntry: {
+
 	// Manager is an identifier of the workflow managing these fields.
 	manager?: string @go(Manager) @protobuf(1,bytes,opt)
 
@@ -1448,7 +1464,7 @@ import (
 
 #enumManagedFieldsOperationType:
 	#ManagedFieldsOperationApply |
-	#ManagedFieldsOperationUpdate
+		#ManagedFieldsOperationUpdate
 
 #ManagedFieldsOperationApply:  #ManagedFieldsOperationType & "Apply"
 #ManagedFieldsOperationUpdate: #ManagedFieldsOperationType & "Update"
@@ -1478,6 +1494,7 @@ import (
 // TableColumnDefinition contains information about a column returned in the Table.
 // +protobuf=false
 #TableColumnDefinition: {
+
 	// name is a human readable name for the column.
 	name: string @go(Name)
 
@@ -1505,11 +1522,12 @@ import (
 // TableRow is an individual row in a table.
 // +protobuf=false
 #TableRow: {
+
 	// cells will be as wide as the column definitions array and may contain strings, numbers (float64 or
 	// int64), booleans, simple maps, lists, or null. See the type field of the column definition for a
 	// more detailed description.
 	// +listType=atomic
-	cells: [...] @go(Cells,[]interface{})
+	cells: [..._] @go(Cells,[]interface{})
 
 	// conditions describe additional status of a row that are relevant for a human user. These conditions
 	// apply to the row, not to the object, and will be specific to table output. The only defined
@@ -1532,6 +1550,7 @@ import (
 // TableRowCondition allows a row to be marked with additional information.
 // +protobuf=false
 #TableRowCondition: {
+
 	// Type of row condition. The only defined value is 'Completed' indicating that the
 	// object this row represents has reached a completed state and may be given less visual
 	// priority than other rows. Clients are not required to honor any conditions but should
@@ -1563,8 +1582,8 @@ import (
 
 #enumConditionStatus:
 	#ConditionTrue |
-	#ConditionFalse |
-	#ConditionUnknown
+		#ConditionFalse |
+		#ConditionUnknown
 
 #ConditionTrue:    #ConditionStatus & "True"
 #ConditionFalse:   #ConditionStatus & "False"
@@ -1575,8 +1594,8 @@ import (
 
 #enumIncludeObjectPolicy:
 	#IncludeNone |
-	#IncludeMetadata |
-	#IncludeObject
+		#IncludeMetadata |
+		#IncludeObject
 
 // IncludeNone returns no object.
 #IncludeNone: #IncludeObjectPolicy & "None"
@@ -1642,6 +1661,7 @@ import (
 //	    // other fields
 //	}
 #Condition: {
+
 	// type of condition in CamelCase or in foo.example.com/CamelCase.
 	// ---
 	// Many .condition.type values are consistent across resources like Available, but because arbitrary conditions can be

@@ -10,18 +10,34 @@ multi-ecosystem-groups:
   project:
     schedule:
       interval: weekly
+
+# Version updates are consolidated across ecosystems by the `project` group.
+# Security updates do not use multi-ecosystem groups, so each ecosystem groups
+# them separately into a single security PR per ecosystem.
 updates:
 - package-ecosystem: gomod
   directory: /
   patterns: ["*"]
   multi-ecosystem-group: project
+  groups:
+    security:
+      applies-to: security-updates
+      patterns: ["*"]
 - package-ecosystem: docker
   directory: /
   patterns: ["*"]
   multi-ecosystem-group: project
+  groups:
+    security:
+      applies-to: security-updates
+      patterns: ["*"]
 - package-ecosystem: github-actions
   directories:
   - .github/workflows
   - .github/actions/*
   patterns: ["*"]
   multi-ecosystem-group: project
+  groups:
+    security:
+      applies-to: security-updates
+      patterns: ["*"]

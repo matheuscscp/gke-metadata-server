@@ -184,9 +184,9 @@ func (h *DirectoryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 
 	u := &h.directoryNode
-	var dirPath string
+	var dirPath strings.Builder
 	for i, piece := range pieces {
-		dirPath += "/" + piece
+		dirPath.WriteString("/" + piece)
 
 		// let's find the correct edge (a static directory edge or a path param)
 		var edge *directoryEdge
@@ -203,7 +203,7 @@ func (h *DirectoryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			if !slices.Contains(entries, piece) {
 				RespondNotFound(w)
-				l.WithField("dir_path", dirPath).Debug("dynamic directory entry not found")
+				l.WithField("dir_path", dirPath.String()).Debug("dynamic directory entry not found")
 				return
 			}
 		} else { // no, it's a static directory edge
@@ -216,7 +216,7 @@ func (h *DirectoryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			if edge == nil {
 				RespondNotFound(w)
-				l.WithField("dir_path", dirPath).Debug("static directory entry not found")
+				l.WithField("dir_path", dirPath.String()).Debug("static directory entry not found")
 				return
 			}
 		}
@@ -229,7 +229,7 @@ func (h *DirectoryHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				continue
 			}
 			RespondNotFound(w)
-			l.WithField("dir_path", dirPath).Debug("path not found")
+			l.WithField("dir_path", dirPath.String()).Debug("path not found")
 			return
 		}
 

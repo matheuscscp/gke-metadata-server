@@ -71,23 +71,11 @@ jobs:
     - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
     - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
       with:
-        go-version: 1.26.0
+        go-version: '1.27.x'
         cache: false
     - uses: cue-lang/setup-cue@a93fa358375740cd8b0078f76355512b9208acb1 # v1.0.1
       with:
-        version: v0.16.0
-
-    - run: make tidy
-    - name: Fail if make tidy produced changes
-      run: |
-        if [ -n "$(git diff --name-only)" ] || [ -n "$(git status --porcelain | grep '??')" ]; then
-          git status
-          echo ""
-          echo "The command 'make tidy' produced differences."
-          echo "Please remember to run it locally before committing your changes."
-          echo ""
-          exit 1
-        fi
+        version: v0.18.1
 
     - name: Install eBPF toolchain
       run: |
@@ -100,6 +88,19 @@ jobs:
         if [ -n "$TOOLS_DIR" ]; then
           sudo ln -sfn "$TOOLS_DIR" "/usr/lib/linux-tools/$(uname -r)"
         fi
+
+    - run: make tidy fix
+    - name: Fail if make tidy fix produced changes
+      run: |
+        if [ -n "$(git diff --name-only)" ] || [ -n "$(git status --porcelain | grep '??')" ]; then
+          git status
+          echo ""
+          echo "The command 'make tidy fix' produced differences."
+          echo "Please remember to run it locally before committing your changes."
+          echo ""
+          exit 1
+        fi
+
     # Pipeline order is intentional:
     #   ci-cluster (kind + GCP provider) → build (local docker image, ~30-60s,
     #   acts as the GCP-propagation buffer) → build-go-test (same) →
@@ -107,7 +108,7 @@ jobs:
     #   kind-load-images → ci-test. Container images are built locally and
     #   loaded into kind's containerd; nothing is pushed to a registry for
     #   PR validation.
-    - run: make gen-ebpf ci-cluster build build-go-test build-pytest kind-load-images ci-test
+    - run: make ci-cluster build build-go-test build-pytest kind-load-images ci-test
       env:
         PLATFORMS: linux/amd64
         CNI: ${{ matrix.cni }}

@@ -166,7 +166,7 @@ func (p *Provider) GetByUID(ctx context.Context, uid string) (*corev1.Pod, error
 
 func (p *Provider) getByUID(uid string) (*corev1.Pod, error) {
 	list, err := p.informer.GetIndexer().Index(uidIndex, &corev1.Pod{
-		ObjectMeta: metav1.ObjectMeta{UID: types.UID(uid)},
+		UID: types.UID(uid),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("cache: error listing pods in the node matching uid %s: %w", uid, err)

@@ -200,11 +200,11 @@ func isMetadataRequest(buf []byte) bool {
 		return false
 	}
 	rest := buf[len(method):]
-	sp := bytes.IndexByte(rest, ' ')
-	if sp < 0 {
+	before, _, ok := bytes.Cut(rest, []byte{' '})
+	if !ok {
 		return false
 	}
-	path := string(rest[:sp])
+	path := string(before)
 	if q := strings.IndexByte(path, '?'); q >= 0 {
 		path = path[:q]
 	}

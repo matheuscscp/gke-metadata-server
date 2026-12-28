@@ -49,7 +49,7 @@ import (
 
 #enumPodManagementPolicyType:
 	#OrderedReadyPodManagement |
-	#ParallelPodManagement
+		#ParallelPodManagement
 
 // OrderedReadyPodManagement will create pods in strictly increasing order on
 // scale up and strictly decreasing order on scale down, progressing only when
@@ -66,6 +66,7 @@ import (
 // controller will use to perform updates. It includes any additional parameters
 // necessary to perform the update for the indicated strategy.
 #StatefulSetUpdateStrategy: {
+
 	// Type indicates the type of the StatefulSetUpdateStrategy.
 	// Default is RollingUpdate.
 	// +optional
@@ -83,7 +84,7 @@ import (
 
 #enumStatefulSetUpdateStrategyType:
 	#RollingUpdateStatefulSetStrategyType |
-	#OnDeleteStatefulSetStrategyType
+		#OnDeleteStatefulSetStrategyType
 
 // RollingUpdateStatefulSetStrategyType indicates that update will be
 // applied to all Pods in the StatefulSet with respect to the StatefulSet
@@ -101,6 +102,7 @@ import (
 
 // RollingUpdateStatefulSetStrategy is used to communicate parameter for RollingUpdateStatefulSetStrategyType.
 #RollingUpdateStatefulSetStrategy: {
+
 	// Partition indicates the ordinal at which the StatefulSet should be partitioned
 	// for updates. During a rolling update, all pods from ordinal Replicas-1 to
 	// Partition are updated. All pods from ordinal Partition-1 to 0 remain untouched.
@@ -128,7 +130,7 @@ import (
 
 #enumPersistentVolumeClaimRetentionPolicyType:
 	#RetainPersistentVolumeClaimRetentionPolicyType |
-	#DeletePersistentVolumeClaimRetentionPolicyType
+		#DeletePersistentVolumeClaimRetentionPolicyType
 
 // RetainPersistentVolumeClaimRetentionPolicyType is the default
 // PersistentVolumeClaimRetentionPolicy and specifies that
@@ -145,6 +147,7 @@ import (
 // StatefulSetPersistentVolumeClaimRetentionPolicy describes the policy used for PVCs
 // created from the StatefulSet VolumeClaimTemplates.
 #StatefulSetPersistentVolumeClaimRetentionPolicy: {
+
 	// WhenDeleted specifies what happens to PVCs created from StatefulSet
 	// VolumeClaimTemplates when the StatefulSet is deleted. The default policy
 	// of `Retain` causes PVCs to not be affected by StatefulSet deletion. The
@@ -162,6 +165,7 @@ import (
 // StatefulSetOrdinals describes the policy used for replica ordinal assignment
 // in this StatefulSet.
 #StatefulSetOrdinals: {
+
 	// start is the number representing the first replica's index. It may be used
 	// to number replicas from an alternate index (eg: 1-indexed) over the default
 	// 0-indexed names, or to orchestrate progressive movement of replicas from
@@ -176,6 +180,7 @@ import (
 
 // A StatefulSetSpec is the specification of a StatefulSet.
 #StatefulSetSpec: {
+
 	// replicas is the desired number of replicas of the given Template.
 	// These are replicas in the sense that they are instantiations of the
 	// same Template, but individual replicas also have a consistent identity.
@@ -263,6 +268,7 @@ import (
 
 // StatefulSetStatus represents the current state of a StatefulSet.
 #StatefulSetStatus: {
+
 	// observedGeneration is the most recent generation observed for this StatefulSet. It corresponds to the
 	// StatefulSet's generation, which is updated on mutation by the API Server.
 	// +optional
@@ -313,6 +319,7 @@ import (
 
 // StatefulSetCondition describes the state of a statefulset at a certain point.
 #StatefulSetCondition: {
+
 	// Type of statefulset condition.
 	type: #StatefulSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=StatefulSetConditionType)
 
@@ -365,6 +372,7 @@ import (
 
 // DeploymentSpec is the specification of the desired behavior of the Deployment.
 #DeploymentSpec: {
+
 	// Number of desired pods. This is a pointer to distinguish between explicit
 	// zero and not specified. Defaults to 1.
 	// +optional
@@ -415,6 +423,7 @@ import (
 
 // DeploymentStrategy describes how to replace existing pods with new ones.
 #DeploymentStrategy: {
+
 	// Type of deployment. Can be "Recreate" or "RollingUpdate". Default is RollingUpdate.
 	// +optional
 	type?: #DeploymentStrategyType @go(Type) @protobuf(1,bytes,opt,casttype=DeploymentStrategyType)
@@ -433,7 +442,7 @@ import (
 
 #enumDeploymentStrategyType:
 	#RecreateDeploymentStrategyType |
-	#RollingUpdateDeploymentStrategyType
+		#RollingUpdateDeploymentStrategyType
 
 // Kill all existing pods before creating new ones.
 #RecreateDeploymentStrategyType: #DeploymentStrategyType & "Recreate"
@@ -443,6 +452,7 @@ import (
 
 // Spec to control the desired behavior of rolling update.
 #RollingUpdateDeployment: {
+
 	// The maximum number of pods that can be unavailable during the update.
 	// Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%).
 	// Absolute number is calculated from percentage by rounding down.
@@ -473,6 +483,7 @@ import (
 
 // DeploymentStatus is the most recently observed status of the Deployment.
 #DeploymentStatus: {
+
 	// The generation observed by the deployment controller.
 	// +optional
 	observedGeneration?: int64 @go(ObservedGeneration) @protobuf(1,varint,opt)
@@ -524,8 +535,8 @@ import (
 
 #enumDeploymentConditionType:
 	#DeploymentAvailable |
-	#DeploymentProgressing |
-	#DeploymentReplicaFailure
+		#DeploymentProgressing |
+		#DeploymentReplicaFailure
 
 // Available means the deployment is available, ie. at least the minimum available
 // replicas required are up and running for at least minReadySeconds.
@@ -543,6 +554,7 @@ import (
 
 // DeploymentCondition describes the state of a deployment at a certain point.
 #DeploymentCondition: {
+
 	// Type of deployment condition.
 	type: #DeploymentConditionType @go(Type) @protobuf(1,bytes,opt,casttype=DeploymentConditionType)
 
@@ -576,6 +588,7 @@ import (
 
 // DaemonSetUpdateStrategy is a struct used to control the update strategy for a DaemonSet.
 #DaemonSetUpdateStrategy: {
+
 	// Type of daemon set update. Can be "RollingUpdate" or "OnDelete". Default is RollingUpdate.
 	// +optional
 	type?: #DaemonSetUpdateStrategyType @go(Type) @protobuf(1,bytes,opt)
@@ -594,7 +607,7 @@ import (
 
 #enumDaemonSetUpdateStrategyType:
 	#RollingUpdateDaemonSetStrategyType |
-	#OnDeleteDaemonSetStrategyType
+		#OnDeleteDaemonSetStrategyType
 
 // Replace the old daemons by new ones using rolling update i.e replace them on each node one after the other.
 #RollingUpdateDaemonSetStrategyType: #DaemonSetUpdateStrategyType & "RollingUpdate"
@@ -604,6 +617,7 @@ import (
 
 // Spec to control the desired behavior of daemon set rolling update.
 #RollingUpdateDaemonSet: {
+
 	// The maximum number of DaemonSet pods that can be unavailable during the
 	// update. Value can be an absolute number (ex: 5) or a percentage of total
 	// number of DaemonSet pods at the start of the update (ex: 10%). Absolute
@@ -645,6 +659,7 @@ import (
 
 // DaemonSetSpec is the specification of a daemon set.
 #DaemonSetSpec: {
+
 	// A label query over pods that are managed by the daemon set.
 	// Must match in order to be controlled.
 	// It must match the pod template's labels.
@@ -679,6 +694,7 @@ import (
 
 // DaemonSetStatus represents the current status of a daemon set.
 #DaemonSetStatus: {
+
 	// The number of nodes that are running at least 1
 	// daemon pod and are supposed to run the daemon pod.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/
@@ -737,6 +753,7 @@ import (
 
 // DaemonSetCondition describes the state of a DaemonSet at a certain point.
 #DaemonSetCondition: {
+
 	// Type of DaemonSet condition.
 	type: #DaemonSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=DaemonSetConditionType)
 
@@ -838,6 +855,7 @@ import (
 
 // ReplicaSetSpec is the specification of a ReplicaSet.
 #ReplicaSetSpec: {
+
 	// Replicas is the number of desired pods.
 	// This is a pointer to distinguish between explicit zero and unspecified.
 	// Defaults to 1.
@@ -866,6 +884,7 @@ import (
 
 // ReplicaSetStatus represents the current status of a ReplicaSet.
 #ReplicaSetStatus: {
+
 	// Replicas is the most recently observed number of non-terminating pods.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset
 	replicas: int32 @go(Replicas) @protobuf(1,varint,opt)
@@ -914,6 +933,7 @@ import (
 
 // ReplicaSetCondition describes the state of a replica set at a certain point.
 #ReplicaSetCondition: {
+
 	// Type of replica set condition.
 	type: #ReplicaSetConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ReplicaSetConditionType)
 

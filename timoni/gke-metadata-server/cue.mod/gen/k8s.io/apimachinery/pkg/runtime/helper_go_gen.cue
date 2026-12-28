@@ -17,8 +17,6 @@ _#defaultFramer: {}
 }
 
 // WithoutVersionDecoder clears the group version kind of a deserialized object.
-#WithoutVersionDecoder: {
-	Decoder: #Decoder
-}
+#WithoutVersionDecoder: Decoder: #Decoder
 
 _#nondeterministicEncoderToEncoderAdapter: NondeterministicEncoder: #NondeterministicEncoder

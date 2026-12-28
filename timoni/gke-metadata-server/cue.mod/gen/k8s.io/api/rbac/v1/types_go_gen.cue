@@ -20,6 +20,7 @@ import metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 // PolicyRule holds information that describes a policy rule, but does not contain information
 // about who the rule applies to or which namespace the rule applies to.
 #PolicyRule: {
+
 	// Verbs is a list of Verbs that apply to ALL the ResourceKinds contained in this rule. '*' represents all verbs.
 	// +listType=atomic
 	// +required
@@ -54,6 +55,7 @@ import metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 // or a value for non-objects such as user and group names.
 // +structType=atomic
 #Subject: {
+
 	// Kind of object being referenced. Values defined by this API group are "User", "Group", and "ServiceAccount".
 	// If the Authorizer does not recognized the kind value, the Authorizer should report an error.
 	// +required
@@ -79,6 +81,7 @@ import metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 // RoleRef contains information that points to the role being used
 // +structType=atomic
 #RoleRef: {
+
 	// APIGroup is the group for the resource being referenced
 	// +optional
 	apiGroup?: string @go(APIGroup) @protobuf(1,bytes,opt)
@@ -178,6 +181,7 @@ import metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 // AggregationRule describes how to locate ClusterRoles to aggregate into the ClusterRole
 #AggregationRule: {
+
 	// ClusterRoleSelectors holds a list of selectors which will be used to find ClusterRoles and create the rules.
 	// If any of the selectors match, then the ClusterRole's permissions will be added
 	// +optional

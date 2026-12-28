@@ -14,10 +14,10 @@ import "k8s.io/apimachinery/pkg/runtime"
 
 #enumEventType:
 	#Added |
-	#Modified |
-	#Deleted |
-	#Bookmark |
-	#Error
+		#Modified |
+		#Deleted |
+		#Bookmark |
+		#Error
 
 #Added:    #EventType & "ADDED"
 #Modified: #EventType & "MODIFIED"
@@ -45,6 +45,4 @@ import "k8s.io/apimachinery/pkg/runtime"
 #FakeOptions: ChannelSize: int
 
 // RaceFreeFakeWatcher lets you test anything that consumes a watch.Interface; threadsafe.
-#RaceFreeFakeWatcher: {
-	Stopped: bool
-}
+#RaceFreeFakeWatcher: Stopped: bool

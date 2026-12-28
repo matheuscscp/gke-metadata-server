@@ -69,9 +69,9 @@ func Check(opts ...Option) error {
 // ParseOSRelease returns a map of key-value pairs representing the OS information.
 func ParseOSRelease(content string) (map[string]string, error) {
 	result := make(map[string]string)
-	lines := strings.Split(content, "\n")
+	lines := strings.SplitSeq(content, "\n")
 
-	for _, line := range lines {
+	for line := range lines {
 		line = strings.TrimSpace(line)
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
