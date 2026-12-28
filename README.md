@@ -132,7 +132,7 @@ If you prefer something newer and strongly typed, a Timoni Module is available i
 
 `ghcr.io/matheuscscp/gke-metadata-server-timoni:{version}` (GitHub Container Registry)
 
-See the Timoni Values API in the files [`./timoni/gke-metadata-server/templates/config.tpl.cue`](./timoni/gke-metadata-server/templates/config.tpl.cue)
+See the Timoni Values API in the files [`./timoni/gke-metadata-server/templates/config.cue.tpl`](./timoni/gke-metadata-server/templates/config.cue.tpl)
 and [`./timoni/gke-metadata-server/templates/settings.cue`](./timoni/gke-metadata-server/templates/settings.cue).
 Make sure to specify at least the full name of the Workload Identity Provider.
 

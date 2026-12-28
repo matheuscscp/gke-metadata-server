@@ -19,7 +19,7 @@ LOCAL_TAG_PYTEST := python-test
 # only used as a string label in PR-mode applies (filesystem-based, not OCI).
 LOCAL_VERSION := 0.0.0-dev
 PLATFORMS ?= linux/amd64
-CILIUM_VERSION ?= 1.19.6
+CILIUM_VERSION ?= 1.20.6
 
 .PHONY: dev
 dev: tidy gen-ebpf dev-cluster build build-go-test build-pytest kind-load-images dev-test
@@ -116,8 +116,12 @@ install-cilium:
 	sudo sysctl fs.inotify.max_user_watches=524288
 	sudo sysctl fs.inotify.max_user_instances=512
 	helm repo add cilium https://helm.cilium.io/
-	docker pull quay.io/cilium/cilium:v$(CILIUM_VERSION)
-	kind load docker-image --name gke-metadata-server quay.io/cilium/cilium:v$(CILIUM_VERSION)
+	docker pull --platform $(PLATFORMS) quay.io/cilium/cilium:v$(CILIUM_VERSION)
+	@set -e; \
+	img_tar=$$(mktemp); \
+	trap 'rm -f "$$img_tar"' EXIT; \
+	docker save --platform $(PLATFORMS) -o "$$img_tar" quay.io/cilium/cilium:v$(CILIUM_VERSION); \
+	kind load image-archive --name gke-metadata-server "$$img_tar"
 	# CNI=cilium-kpr enables Cilium's kubeProxyReplacement (kube-proxy is
 	# disabled in the kind config via kubeProxyMode: "none"). This validates
 	# coexistence with Cilium's own cgroup/connect4 program — Cilium attaches
@@ -155,7 +159,7 @@ build:
 		sed "s|<CONTAINER_VERSION>|${LOCAL_VERSION}|g" > helm/gke-metadata-server/Chart.yaml
 	helm lint helm/gke-metadata-server
 	sed "s|<CONTAINER_VERSION>|${LOCAL_VERSION}|g" \
-		timoni/gke-metadata-server/templates/config.tpl.cue > timoni/gke-metadata-server/templates/config.cue
+		timoni/gke-metadata-server/templates/config.cue.tpl > timoni/gke-metadata-server/templates/config.cue
 	timoni mod vet timoni/gke-metadata-server/ \
 		--name gke-metadata-server \
 		--namespace kube-system \

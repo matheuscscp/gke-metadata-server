@@ -89,7 +89,7 @@ jobs:
         VERSION: ${{ steps.version.outputs.value }}
       run: |
         sed "s|<CONTAINER_VERSION>|${VERSION}|g" \
-          timoni/gke-metadata-server/templates/config.tpl.cue > timoni/gke-metadata-server/templates/config.cue
+          timoni/gke-metadata-server/templates/config.cue.tpl > timoni/gke-metadata-server/templates/config.cue
         timoni mod vet timoni/gke-metadata-server/ \
           --name gke-metadata-server \
           --namespace kube-system \

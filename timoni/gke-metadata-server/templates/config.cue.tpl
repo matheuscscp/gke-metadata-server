@@ -1,6 +1,10 @@
 // Copyright 2025 Matheus Pimenta.
 // SPDX-License-Identifier: AGPL-3.0
 
+// This is a template for config.cue. The .cue.tpl extension prevents CUE from
+// loading it alongside the generated config.cue when Timoni builds local
+// modules in place.
+
 package templates
 
 import (

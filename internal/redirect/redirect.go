@@ -21,6 +21,10 @@ import (
 )
 
 //go:generate sh -c "bpftool btf dump file /sys/kernel/btf/vmlinux format c > ../../ebpf/vmlinux.h"
+// The kernel BTF exposes bpf_stream_vprintk with 4 args, while libbpf 1.6.2+
+// declares it with a 5th aux__prog arg in bpf_helpers.h, causing a conflicting
+// types error even though this program doesn't use it.
+//go:generate sed -i "/^extern int bpf_stream_vprintk(/d" ../../ebpf/vmlinux.h
 //go:generate go run github.com/cilium/ebpf/cmd/bpf2go -type Config redirect ../../ebpf/redirect.c
 
 const cgroupv2Mount = "/sys/fs/cgroup"
