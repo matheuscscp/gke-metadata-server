@@ -57,6 +57,7 @@ package runtime
 
 // SerializerInfo contains information about a specific serialization format
 #SerializerInfo: {
+
 	// MediaType is the value that represents this serializer over the wire.
 	MediaType: string
 
@@ -87,6 +88,7 @@ package runtime
 
 // StreamSerializerInfo contains information about a specific stream serialization format
 #StreamSerializerInfo: {
+
 	// EncodesAsText indicates this serializer can be encoded to UTF-8 safely.
 	EncodesAsText: bool
 

@@ -21,6 +21,7 @@ package runtime
 // +protobuf=true
 // +k8s:openapi-gen=true
 #TypeMeta: {
+
 	// +optional
 	apiVersion?: string @go(APIVersion) @protobuf(1,bytes,opt)
 

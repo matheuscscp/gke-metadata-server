@@ -39,6 +39,10 @@ tidy:
 	./scripts/license.sh
 	git status
 
+.PHONY: fix
+fix: gen-ebpf
+	go fix ./...
+
 .PHONY: gen
 gen: gen-timoni
 

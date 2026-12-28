@@ -68,9 +68,7 @@ func NewProvider(ctx context.Context, opts ProviderOptions) *Provider {
 	}
 
 	// start garbage collector for input-dependant tokens
-	p.wg.Add(1)
-	go func() {
-		defer p.wg.Done()
+	p.wg.Go(func() {
 		for {
 			sleep := time.NewTimer(time.Minute)
 			select {
@@ -95,7 +93,7 @@ func NewProvider(ctx context.Context, opts ProviderOptions) *Provider {
 				p.googleScopedAccessTokensMutex.Unlock()
 			}
 		}
-	}()
+	})
 
 	return p
 }

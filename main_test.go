@@ -504,7 +504,7 @@ func printDebugInfo(t *testing.T, pods []pod, exitCodes []int) {
 	if err != nil {
 		t.Logf("error listing emulator pods: %v: %s", err, string(b))
 	} else {
-		for _, line := range strings.Split(string(b), "\n") {
+		for line := range strings.SplitSeq(string(b), "\n") {
 			if !strings.Contains(line, "pod/gke-metadata-server") {
 				continue
 			}

@@ -75,10 +75,7 @@ func newToken[T any](token T, monotonicExpiration time.Time, maxTokenDuration ti
 	effectiveDuration := (duration * 8) / 10
 
 	// Apply maximum token duration if specified (capped at 1 hour)
-	maxDuration := maxTokenDuration
-	if maxDuration > time.Hour {
-		maxDuration = time.Hour
-	}
+	maxDuration := min(maxTokenDuration, time.Hour)
 	if maxDuration > 0 && effectiveDuration > maxDuration {
 		effectiveDuration = maxDuration
 	}

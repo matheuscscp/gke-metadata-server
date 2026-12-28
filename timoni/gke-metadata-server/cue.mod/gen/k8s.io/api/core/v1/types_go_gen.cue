@@ -7,7 +7,7 @@ package v1
 import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/api/resource"
-	resource_9 "k8s.io/apimachinery/pkg/api/resource"
+	resource_1 "k8s.io/apimachinery/pkg/api/resource"
 	"k8s.io/apimachinery/pkg/util/intstr"
 	"k8s.io/apimachinery/pkg/types"
 )
@@ -23,6 +23,7 @@ import (
 
 // Volume represents a named volume in a pod that may be accessed by any container in the pod.
 #Volume: {
+
 	// name of the volume.
 	// Must be a DNS_LABEL and unique within the pod.
 	// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
@@ -34,6 +35,7 @@ import (
 // Represents the source of a volume to mount.
 // Only one of its members may be specified.
 #VolumeSource: {
+
 	// hostPath represents a pre-existing file or directory on the host
 	// machine that is directly exposed to the container. This is generally
 	// used for system agents or other privileged things that are allowed
@@ -241,6 +243,7 @@ import (
 // PersistentVolumeClaimVolumeSource is, essentially, a wrapper around another
 // type of volume that is owned by someone else (the system).
 #PersistentVolumeClaimVolumeSource: {
+
 	// claimName is the name of a PersistentVolumeClaim in the same namespace as the pod using this volume.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
 	claimName: string @go(ClaimName) @protobuf(1,bytes,opt)
@@ -254,6 +257,7 @@ import (
 // PersistentVolumeSource is similar to VolumeSource but meant for the
 // administrator who creates PVs. Exactly one of its members must be set.
 #PersistentVolumeSource: {
+
 	// gcePersistentDisk represents a GCE Disk resource that is attached to a
 	// kubelet's host machine and then exposed to the pod. Provisioned by an admin.
 	// Deprecated: GCEPersistentDisk is deprecated. All operations for the in-tree
@@ -415,6 +419,7 @@ import (
 
 // PersistentVolumeSpec is the specification of a persistent volume.
 #PersistentVolumeSpec: {
+
 	// capacity is the description of the persistent volume's resources and capacity.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#capacity
 	// +optional
@@ -480,6 +485,7 @@ import (
 
 // VolumeNodeAffinity defines constraints that limit what nodes this volume can be accessed from.
 #VolumeNodeAffinity: {
+
 	// required specifies hard node constraints that must be met.
 	required?: #NodeSelector @go(Required,*NodeSelector) @protobuf(1,bytes,opt)
 }
@@ -490,8 +496,8 @@ import (
 
 #enumPersistentVolumeReclaimPolicy:
 	#PersistentVolumeReclaimRecycle |
-	#PersistentVolumeReclaimDelete |
-	#PersistentVolumeReclaimRetain
+		#PersistentVolumeReclaimDelete |
+		#PersistentVolumeReclaimRetain
 
 // PersistentVolumeReclaimRecycle means the volume will be recycled back into the pool of unbound persistent volumes on release from its claim.
 // The volume plugin must support Recycling.
@@ -511,7 +517,7 @@ import (
 
 #enumPersistentVolumeMode:
 	#PersistentVolumeBlock |
-	#PersistentVolumeFilesystem
+		#PersistentVolumeFilesystem
 
 // PersistentVolumeBlock means the volume will not be formatted with a filesystem and will remain a raw block device.
 #PersistentVolumeBlock: #PersistentVolumeMode & "Block"
@@ -521,6 +527,7 @@ import (
 
 // PersistentVolumeStatus is the current status of a persistent volume.
 #PersistentVolumeStatus: {
+
 	// phase indicates if a volume is available, bound to a claim, or released by a claim.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#phase
 	// +optional
@@ -593,6 +600,7 @@ import (
 // PersistentVolumeClaimSpec describes the common attributes of storage devices
 // and allows a Source for provider-specific attributes
 #PersistentVolumeClaimSpec: {
+
 	// accessModes contains the desired access modes the volume should have.
 	// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#access-modes-1
 	// +optional
@@ -679,6 +687,7 @@ import (
 
 // TypedObjectReference contains enough information to let you locate the typed referenced object
 #TypedObjectReference: {
+
 	// APIGroup is the group for the resource being referenced.
 	// If APIGroup is not specified, the specified Kind must be in the core API group.
 	// For any other third-party types, APIGroup is required.
@@ -712,12 +721,12 @@ import (
 
 #enumPersistentVolumeClaimConditionType:
 	#PersistentVolumeClaimResizing |
-	#PersistentVolumeClaimFileSystemResizePending |
-	#PersistentVolumeClaimControllerResizeError |
-	#PersistentVolumeClaimNodeResizeError |
-	#PersistentVolumeClaimVolumeModifyVolumeError |
-	#PersistentVolumeClaimVolumeModifyingVolume |
-	#PersistentVolumeClaimUnused
+		#PersistentVolumeClaimFileSystemResizePending |
+		#PersistentVolumeClaimControllerResizeError |
+		#PersistentVolumeClaimNodeResizeError |
+		#PersistentVolumeClaimVolumeModifyVolumeError |
+		#PersistentVolumeClaimVolumeModifyingVolume |
+		#PersistentVolumeClaimUnused
 
 // PersistentVolumeClaimResizing - a user trigger resize of pvc has been started
 #PersistentVolumeClaimResizing: #PersistentVolumeClaimConditionType & "Resizing"
@@ -756,10 +765,10 @@ import (
 
 #enumClaimResourceStatus:
 	#PersistentVolumeClaimControllerResizeInProgress |
-	#PersistentVolumeClaimControllerResizeInfeasible |
-	#PersistentVolumeClaimNodeResizePending |
-	#PersistentVolumeClaimNodeResizeInProgress |
-	#PersistentVolumeClaimNodeResizeInfeasible
+		#PersistentVolumeClaimControllerResizeInfeasible |
+		#PersistentVolumeClaimNodeResizePending |
+		#PersistentVolumeClaimNodeResizeInProgress |
+		#PersistentVolumeClaimNodeResizeInfeasible
 
 // State set when resize controller starts resizing the volume in control-plane.
 #PersistentVolumeClaimControllerResizeInProgress: #ClaimResourceStatus & "ControllerResizeInProgress"
@@ -786,8 +795,8 @@ import (
 
 #enumPersistentVolumeClaimModifyVolumeStatus:
 	#PersistentVolumeClaimModifyVolumePending |
-	#PersistentVolumeClaimModifyVolumeInProgress |
-	#PersistentVolumeClaimModifyVolumeInfeasible
+		#PersistentVolumeClaimModifyVolumeInProgress |
+		#PersistentVolumeClaimModifyVolumeInfeasible
 
 // Pending indicates that the PersistentVolumeClaim cannot be modified due to unmet requirements, such as
 // the specified VolumeAttributesClass not existing
@@ -802,6 +811,7 @@ import (
 
 // ModifyVolumeStatus represents the status object of ControllerModifyVolume operation
 #ModifyVolumeStatus: {
+
 	// targetVolumeAttributesClassName is the name of the VolumeAttributesClass the PVC currently being reconciled
 	targetVolumeAttributesClassName?: string @go(TargetVolumeAttributesClassName) @protobuf(1,bytes,opt)
 
@@ -820,6 +830,7 @@ import (
 
 // PersistentVolumeClaimCondition contains details about state of pvc
 #PersistentVolumeClaimCondition: {
+
 	// Type is the type of the condition.
 	// More info: https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-claim-v1/#:~:text=set%20to%20%27ResizeStarted%27.-,PersistentVolumeClaimCondition,-contains%20details%20about
 	type: #PersistentVolumeClaimConditionType @go(Type) @protobuf(1,bytes,opt,casttype=PersistentVolumeClaimConditionType)
@@ -850,6 +861,7 @@ import (
 
 // PersistentVolumeClaimStatus is the current status of a persistent volume claim.
 #PersistentVolumeClaimStatus: {
+
 	// phase represents the current phase of PersistentVolumeClaim.
 	// +optional
 	phase?: #PersistentVolumeClaimPhase @go(Phase) @protobuf(1,bytes,opt,casttype=PersistentVolumeClaimPhase)
@@ -951,9 +963,9 @@ import (
 
 #enumPersistentVolumeAccessMode:
 	#ReadWriteOnce |
-	#ReadOnlyMany |
-	#ReadWriteMany |
-	#ReadWriteOncePod
+		#ReadOnlyMany |
+		#ReadWriteMany |
+		#ReadWriteOncePod
 
 // can be mounted in read/write mode to exactly 1 host
 #ReadWriteOnce: #PersistentVolumeAccessMode & "ReadWriteOnce"
@@ -973,10 +985,10 @@ import (
 
 #enumPersistentVolumePhase:
 	#VolumePending |
-	#VolumeAvailable |
-	#VolumeBound |
-	#VolumeReleased |
-	#VolumeFailed
+		#VolumeAvailable |
+		#VolumeBound |
+		#VolumeReleased |
+		#VolumeFailed
 
 // used for PersistentVolumes that are not available
 #VolumePending: #PersistentVolumePhase & "Pending"
@@ -1001,8 +1013,8 @@ import (
 
 #enumPersistentVolumeClaimPhase:
 	#ClaimPending |
-	#ClaimBound |
-	#ClaimLost
+		#ClaimBound |
+		#ClaimLost
 
 // used for PersistentVolumeClaims that are not yet bound
 #ClaimPending: #PersistentVolumeClaimPhase & "Pending"
@@ -1020,13 +1032,13 @@ import (
 
 #enumHostPathType:
 	#HostPathUnset |
-	#HostPathDirectoryOrCreate |
-	#HostPathDirectory |
-	#HostPathFileOrCreate |
-	#HostPathFile |
-	#HostPathSocket |
-	#HostPathCharDev |
-	#HostPathBlockDev
+		#HostPathDirectoryOrCreate |
+		#HostPathDirectory |
+		#HostPathFileOrCreate |
+		#HostPathFile |
+		#HostPathSocket |
+		#HostPathCharDev |
+		#HostPathBlockDev
 
 // For backwards compatible, leave it empty if unset
 #HostPathUnset: #HostPathType & ""
@@ -1057,6 +1069,7 @@ import (
 // Represents a host path mapped into a pod.
 // Host path volumes do not support ownership management or SELinux relabeling.
 #HostPathVolumeSource: {
+
 	// path of the directory on the host.
 	// If the path is a symlink, it will follow the link to the real path.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#hostpath
@@ -1072,6 +1085,7 @@ import (
 // Represents an empty directory for a pod.
 // Empty directory volumes support ownership management and SELinux relabeling.
 #EmptyDirVolumeSource: {
+
 	// medium represents what type of storage medium should back this directory.
 	// The default is "" which means to use the node's default medium.
 	// Must be an empty string (default) or Memory.
@@ -1092,6 +1106,7 @@ import (
 // Represents a Glusterfs mount that lasts the lifetime of a pod.
 // Glusterfs volumes do not support ownership management or SELinux relabeling.
 #GlusterfsVolumeSource: {
+
 	// endpoints is the endpoint name that details Glusterfs topology.
 	endpoints: string @go(EndpointsName) @protobuf(1,bytes,opt)
 
@@ -1109,6 +1124,7 @@ import (
 // Represents a Glusterfs mount that lasts the lifetime of a pod.
 // Glusterfs volumes do not support ownership management or SELinux relabeling.
 #GlusterfsPersistentVolumeSource: {
+
 	// endpoints is the endpoint name that details Glusterfs topology.
 	// More info: https://examples.k8s.io/volumes/glusterfs/README.md#create-a-pod
 	endpoints: string @go(EndpointsName) @protobuf(1,bytes,opt)
@@ -1133,6 +1149,7 @@ import (
 // Represents a Rados Block Device mount that lasts the lifetime of a pod.
 // RBD volumes support ownership management and SELinux relabeling.
 #RBDVolumeSource: {
+
 	// monitors is a collection of Ceph monitors.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
 	// +listType=atomic
@@ -1188,6 +1205,7 @@ import (
 // Represents a Rados Block Device mount that lasts the lifetime of a pod.
 // RBD volumes support ownership management and SELinux relabeling.
 #RBDPersistentVolumeSource: {
+
 	// monitors is a collection of Ceph monitors.
 	// More info: https://examples.k8s.io/volumes/rbd/README.md#how-to-use-it
 	// +listType=atomic
@@ -1245,6 +1263,7 @@ import (
 // The volume must also be in the same region as the kubelet.
 // Cinder volumes support ownership management and SELinux relabeling.
 #CinderVolumeSource: {
+
 	// volumeID used to identify the volume in cinder.
 	// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
@@ -1273,6 +1292,7 @@ import (
 // The volume must also be in the same region as the kubelet.
 // Cinder volumes support ownership management and SELinux relabeling.
 #CinderPersistentVolumeSource: {
+
 	// volumeID used to identify the volume in cinder.
 	// More info: https://examples.k8s.io/mysql-cinder-pd/README.md
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
@@ -1299,6 +1319,7 @@ import (
 // Represents a Ceph Filesystem mount that lasts the lifetime of a pod
 // Cephfs volumes do not support ownership management or SELinux relabeling.
 #CephFSVolumeSource: {
+
 	// monitors is Required: Monitors is a collection of Ceph monitors
 	// More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it
 	// +listType=atomic
@@ -1334,6 +1355,7 @@ import (
 // in any namespace
 // +structType=atomic
 #SecretReference: {
+
 	// name is unique within a namespace to reference a secret resource.
 	// +optional
 	name?: string @go(Name) @protobuf(1,bytes,opt)
@@ -1346,6 +1368,7 @@ import (
 // Represents a Ceph Filesystem mount that lasts the lifetime of a pod
 // Cephfs volumes do not support ownership management or SELinux relabeling.
 #CephFSPersistentVolumeSource: {
+
 	// monitors is Required: Monitors is a collection of Ceph monitors
 	// More info: https://examples.k8s.io/volumes/cephfs/README.md#how-to-use-it
 	// +listType=atomic
@@ -1381,6 +1404,7 @@ import (
 // One and only one of datasetName and datasetUUID should be set.
 // Flocker volumes do not support ownership management or SELinux relabeling.
 #FlockerVolumeSource: {
+
 	// datasetName is Name of the dataset stored as metadata -> name on the dataset for Flocker
 	// should be considered as deprecated
 	// +optional
@@ -1396,9 +1420,9 @@ import (
 
 #enumStorageMedium:
 	#StorageMediumDefault |
-	#StorageMediumMemory |
-	#StorageMediumHugePages |
-	#StorageMediumHugePagesPrefix
+		#StorageMediumMemory |
+		#StorageMediumHugePages |
+		#StorageMediumHugePagesPrefix
 
 #StorageMediumDefault:         #StorageMedium & ""
 #StorageMediumMemory:          #StorageMedium & "Memory"
@@ -1411,8 +1435,8 @@ import (
 
 #enumProtocol:
 	#ProtocolTCP |
-	#ProtocolUDP |
-	#ProtocolSCTP
+		#ProtocolUDP |
+		#ProtocolSCTP
 
 // ProtocolTCP is the TCP protocol.
 #ProtocolTCP: #Protocol & "TCP"
@@ -1430,6 +1454,7 @@ import (
 // can only be mounted as read/write once or read-only many times. GCE
 // PDs support ownership management and SELinux relabeling.
 #GCEPersistentDiskVolumeSource: {
+
 	// pdName is unique name of the PD resource in GCE. Used to identify the disk in GCE.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#gcepersistentdisk
 	pdName: string @go(PDName) @protobuf(1,bytes,opt)
@@ -1460,6 +1485,7 @@ import (
 // Represents a Quobyte mount that lasts the lifetime of a pod.
 // Quobyte volumes do not support ownership management or SELinux relabeling.
 #QuobyteVolumeSource: {
+
 	// registry represents a single or multiple Quobyte Registry services
 	// specified as a string as host:port pair (multiple entries are separated with commas)
 	// which acts as the central registry for volumes
@@ -1492,6 +1518,7 @@ import (
 // FlexPersistentVolumeSource represents a generic persistent volume resource that is
 // provisioned/attached using an exec based plugin.
 #FlexPersistentVolumeSource: {
+
 	// driver is the name of the driver to use for this volume.
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
 
@@ -1522,6 +1549,7 @@ import (
 // FlexVolume represents a generic volume resource that is
 // provisioned/attached using an exec based plugin.
 #FlexVolumeSource: {
+
 	// driver is the name of the driver to use for this volume.
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
 
@@ -1556,6 +1584,7 @@ import (
 // can only be mounted as read/write once. AWS EBS volumes support
 // ownership management and SELinux relabeling.
 #AWSElasticBlockStoreVolumeSource: {
+
 	// volumeID is unique ID of the persistent disk resource in AWS (Amazon EBS volume).
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#awselasticblockstore
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
@@ -1589,6 +1618,7 @@ import (
 // EmptyDir into an InitContainer that clones the repo using git, then mount the EmptyDir
 // into the Pod's container.
 #GitRepoVolumeSource: {
+
 	// repository is the URL
 	repository: string @go(Repository) @protobuf(1,bytes,opt)
 
@@ -1610,6 +1640,7 @@ import (
 // as files using the keys in the Data field as the file names.
 // Secret volumes support ownership management and SELinux relabeling.
 #SecretVolumeSource: {
+
 	// secretName is the name of the secret in the pod's namespace to use.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#secret
 	// +optional
@@ -1671,6 +1702,7 @@ import (
 // Represents an NFS mount that lasts the lifetime of a pod.
 // NFS volumes do not support ownership management or SELinux relabeling.
 #NFSVolumeSource: {
+
 	// server is the hostname or IP address of the NFS server.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
 	server: string @go(Server) @protobuf(1,bytes,opt)
@@ -1690,6 +1722,7 @@ import (
 // ISCSI volumes can only be mounted as read/write once.
 // ISCSI volumes support ownership management and SELinux relabeling.
 #ISCSIVolumeSource: {
+
 	// targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port
 	// is other than default (typically TCP ports 860 and 3260).
 	targetPortal: string @go(TargetPortal) @protobuf(1,bytes,opt)
@@ -1748,6 +1781,7 @@ import (
 // ISCSI volumes can only be mounted as read/write once.
 // ISCSI volumes support ownership management and SELinux relabeling.
 #ISCSIPersistentVolumeSource: {
+
 	// targetPortal is iSCSI Target Portal. The Portal is either an IP or ip_addr:port if the port
 	// is other than default (typically TCP ports 860 and 3260).
 	targetPortal: string @go(TargetPortal) @protobuf(1,bytes,opt)
@@ -1806,6 +1840,7 @@ import (
 // Fibre Channel volumes can only be mounted as read/write once.
 // Fibre Channel volumes support ownership management and SELinux relabeling.
 #FCVolumeSource: {
+
 	// targetWWNs is Optional: FC target worldwide names (WWNs)
 	// +optional
 	// +listType=atomic
@@ -1836,6 +1871,7 @@ import (
 
 // AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
 #AzureFileVolumeSource: {
+
 	// secretName is the  name of secret that contains Azure Storage Account Name and Key
 	secretName: string @go(SecretName) @protobuf(1,bytes,opt)
 
@@ -1850,6 +1886,7 @@ import (
 
 // AzureFile represents an Azure File Service mount on the host and bind mount to the pod.
 #AzureFilePersistentVolumeSource: {
+
 	// secretName is the name of secret that contains Azure Storage Account Name and Key
 	secretName: string @go(SecretName) @protobuf(1,bytes,opt)
 
@@ -1869,6 +1906,7 @@ import (
 
 // Represents a vSphere volume resource.
 #VsphereVirtualDiskVolumeSource: {
+
 	// volumePath is the path that identifies vSphere volume vmdk
 	volumePath: string @go(VolumePath) @protobuf(1,bytes,opt)
 
@@ -1889,6 +1927,7 @@ import (
 
 // Represents a Photon Controller persistent disk resource.
 #PhotonPersistentDiskVolumeSource: {
+
 	// pdID is the ID that identifies Photon Controller persistent disk
 	pdID: string @go(PdID) @protobuf(1,bytes,opt)
 
@@ -1903,16 +1942,16 @@ import (
 
 #enumAzureDataDiskCachingMode:
 	#AzureDataDiskCachingNone |
-	#AzureDataDiskCachingReadOnly |
-	#AzureDataDiskCachingReadWrite
+		#AzureDataDiskCachingReadOnly |
+		#AzureDataDiskCachingReadWrite
 
 // +enum
 #AzureDataDiskKind: string // #enumAzureDataDiskKind
 
 #enumAzureDataDiskKind:
 	#AzureSharedBlobDisk |
-	#AzureDedicatedBlobDisk |
-	#AzureManagedDisk
+		#AzureDedicatedBlobDisk |
+		#AzureManagedDisk
 
 #AzureDataDiskCachingNone:      #AzureDataDiskCachingMode & "None"
 #AzureDataDiskCachingReadOnly:  #AzureDataDiskCachingMode & "ReadOnly"
@@ -1923,6 +1962,7 @@ import (
 
 // AzureDisk represents an Azure Data Disk mount on the host and bind mount to the pod.
 #AzureDiskVolumeSource: {
+
 	// diskName is the Name of the data disk in the blob storage
 	diskName: string @go(DiskName) @protobuf(1,bytes,opt)
 
@@ -1954,6 +1994,7 @@ import (
 
 // PortworxVolumeSource represents a Portworx volume resource.
 #PortworxVolumeSource: {
+
 	// volumeID uniquely identifies a Portworx volume
 	volumeID: string @go(VolumeID) @protobuf(1,bytes,opt)
 
@@ -1970,6 +2011,7 @@ import (
 
 // ScaleIOVolumeSource represents a persistent ScaleIO volume
 #ScaleIOVolumeSource: {
+
 	// gateway is the host address of the ScaleIO API Gateway.
 	gateway: string @go(Gateway) @protobuf(1,bytes,opt)
 
@@ -2018,6 +2060,7 @@ import (
 
 // ScaleIOPersistentVolumeSource represents a persistent ScaleIO volume
 #ScaleIOPersistentVolumeSource: {
+
 	// gateway is the host address of the ScaleIO API Gateway.
 	gateway: string @go(Gateway) @protobuf(1,bytes,opt)
 
@@ -2066,6 +2109,7 @@ import (
 
 // Represents a StorageOS persistent volume resource.
 #StorageOSVolumeSource: {
+
 	// volumeName is the human-readable name of the StorageOS volume.  Volume
 	// names are only unique within a namespace.
 	volumeName?: string @go(VolumeName) @protobuf(1,bytes,opt)
@@ -2098,6 +2142,7 @@ import (
 
 // Represents a StorageOS persistent volume resource.
 #StorageOSPersistentVolumeSource: {
+
 	// volumeName is the human-readable name of the StorageOS volume.  Volume
 	// names are only unique within a namespace.
 	volumeName?: string @go(VolumeName) @protobuf(1,bytes,opt)
@@ -2196,6 +2241,7 @@ import (
 // the pods runtime filesystem for use against APIs (Kubernetes API Server or
 // otherwise).
 #ServiceAccountTokenProjection: {
+
 	// audience is the intended audience of the token. A recipient of a token
 	// must identify itself with an identifier specified in the audience of the
 	// token, and otherwise should reject the token. The audience defaults to the
@@ -2221,6 +2267,7 @@ import (
 // ClusterTrustBundle objects and project their contents into the pod
 // filesystem.
 #ClusterTrustBundleProjection: {
+
 	// Select a single ClusterTrustBundle by object name.  Mutually-exclusive
 	// with signerName and labelSelector.
 	// +optional
@@ -2254,6 +2301,7 @@ import (
 // PodCertificateProjection provides a private key and X.509 certificate in the
 // pod filesystem.
 #PodCertificateProjection: {
+
 	// Kubelet's generated CSRs will be addressed to this signer.
 	//
 	// +required
@@ -2341,6 +2389,7 @@ import (
 
 // Represents a projected volume source
 #ProjectedVolumeSource: {
+
 	// sources is the list of volume projections. Each entry in this list
 	// handles one source.
 	// +optional
@@ -2360,6 +2409,7 @@ import (
 // Projection that may be projected along with other supported volume types.
 // Exactly one of these fields must be set.
 #VolumeProjection: {
+
 	// secret information about the secret data to project
 	// +optional
 	secret?: #SecretProjection @go(Secret,*SecretProjection) @protobuf(1,bytes,opt)
@@ -2438,6 +2488,7 @@ import (
 
 // Maps a string key to a path within a volume.
 #KeyToPath: {
+
 	// key is the key to project.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -2459,6 +2510,7 @@ import (
 
 // Local represents directly-attached storage with node affinity
 #LocalVolumeSource: {
+
 	// path of the full path to the volume on the node.
 	// It can be either a directory or block device (disk, partition, ...).
 	path: string @go(Path) @protobuf(1,bytes,opt)
@@ -2473,6 +2525,7 @@ import (
 
 // Represents storage that is managed by an external CSI volume driver
 #CSIPersistentVolumeSource: {
+
 	// driver is the name of the driver to use for this volume.
 	// Required.
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
@@ -2539,6 +2592,7 @@ import (
 
 // Represents a source location of a volume to mount, managed by an external CSI driver
 #CSIVolumeSource: {
+
 	// driver is the name of the CSI driver that handles this volume.
 	// Consult with your admin for the correct name as registered in the cluster.
 	driver: string @go(Driver) @protobuf(1,bytes,opt)
@@ -2570,6 +2624,7 @@ import (
 
 // Represents an ephemeral volume that is handled by a normal storage driver.
 #EphemeralVolumeSource: {
+
 	// Will be used to create a stand-alone PVC to provision the volume.
 	// The pod in which this EphemeralVolumeSource is embedded will be the
 	// owner of the PVC, i.e. the PVC will be deleted together with the
@@ -2597,6 +2652,7 @@ import (
 // PersistentVolumeClaimTemplate is used to produce
 // PersistentVolumeClaim objects as part of an EphemeralVolumeSource.
 #PersistentVolumeClaimTemplate: {
+
 	// May contain labels and annotations that will be copied into the PVC
 	// when creating it. No other fields are allowed and will be rejected during
 	// validation.
@@ -2613,6 +2669,7 @@ import (
 
 // ContainerPort represents a network port in a single container.
 #ContainerPort: {
+
 	// If specified, this must be an IANA_SVC_NAME and unique within the pod. Each
 	// named port in a pod must have a unique name. Name for the port that can be
 	// referred to by services.
@@ -2643,6 +2700,7 @@ import (
 
 // VolumeMount describes a mounting of a Volume within a container.
 #VolumeMount: {
+
 	// This must match the Name of a Volume.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
@@ -2702,8 +2760,8 @@ import (
 
 #enumMountPropagationMode:
 	#MountPropagationNone |
-	#MountPropagationHostToContainer |
-	#MountPropagationBidirectional
+		#MountPropagationHostToContainer |
+		#MountPropagationBidirectional
 
 // MountPropagationNone means that the volume in a container will
 // not receive new mounts from the host or other containers, and filesystems
@@ -2732,8 +2790,8 @@ import (
 
 #enumRecursiveReadOnlyMode:
 	#RecursiveReadOnlyDisabled |
-	#RecursiveReadOnlyIfPossible |
-	#RecursiveReadOnlyEnabled
+		#RecursiveReadOnlyIfPossible |
+		#RecursiveReadOnlyEnabled
 
 // RecursiveReadOnlyDisabled disables recursive-readonly mode.
 #RecursiveReadOnlyDisabled: #RecursiveReadOnlyMode & "Disabled"
@@ -2746,6 +2804,7 @@ import (
 
 // volumeDevice describes a mapping of a raw block device within a container.
 #VolumeDevice: {
+
 	// name must match the name of a persistentVolumeClaim in the pod
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
@@ -2755,6 +2814,7 @@ import (
 
 // EnvVar represents an environment variable present in a Container.
 #EnvVar: {
+
 	// Name of the environment variable.
 	// May consist of any printable ASCII characters except '='.
 	name: string @go(Name) @protobuf(1,bytes,opt)
@@ -2778,6 +2838,7 @@ import (
 
 // EnvVarSource represents a source for the value of an EnvVar.
 #EnvVarSource: {
+
 	// Selects a field of the pod: supports metadata.name, metadata.namespace, `metadata.labels['<KEY>']`, `metadata.annotations['<KEY>']`,
 	// spec.nodeName, spec.serviceAccountName, status.hostIP, status.podIP, status.podIPs.
 	// +optional
@@ -2807,6 +2868,7 @@ import (
 // FileKeySelector selects a key of the env file.
 // +structType=atomic
 #FileKeySelector: {
+
 	// The name of the volume mount containing the env file.
 	// +required
 	volumeName: string @go(VolumeName) @protobuf(1,bytes,opt)
@@ -2837,6 +2899,7 @@ import (
 // ObjectFieldSelector selects an APIVersioned field of an object.
 // +structType=atomic
 #ObjectFieldSelector: {
+
 	// Version of the schema the FieldPath is written in terms of, defaults to "v1".
 	// +optional
 	apiVersion?: string @go(APIVersion) @protobuf(1,bytes,opt)
@@ -2848,6 +2911,7 @@ import (
 // ResourceFieldSelector represents container resources (cpu, memory) and their output format
 // +structType=atomic
 #ResourceFieldSelector: {
+
 	// Container name: required for volumes, optional for env vars
 	// +optional
 	containerName?: string @go(ContainerName) @protobuf(1,bytes,opt)
@@ -2857,7 +2921,7 @@ import (
 
 	// Specifies the output format of the exposed resources, defaults to "1"
 	// +optional
-	divisor?: resource_9.#Quantity @go(Divisor) @protobuf(3,bytes,opt)
+	divisor?: resource_1.#Quantity @go(Divisor) @protobuf(3,bytes,opt)
 }
 
 // Selects a key from a ConfigMap.
@@ -2888,6 +2952,7 @@ import (
 
 // EnvFromSource represents the source of a set of ConfigMaps or Secrets
 #EnvFromSource: {
+
 	// Optional text to prepend to the name of each environment variable.
 	// May consist of any printable ASCII characters except '='.
 	// +optional
@@ -2930,6 +2995,7 @@ import (
 
 // HTTPHeader describes a custom header to be used in HTTP probes
 #HTTPHeader: {
+
 	// The header field name.
 	// This will be canonicalized upon output, so case-variant names will be understood as the same header.
 	name: string @go(Name) @protobuf(1,bytes,opt)
@@ -2940,6 +3006,7 @@ import (
 
 // HTTPGetAction describes an action based on HTTP Get requests.
 #HTTPGetAction: {
+
 	// Path to access on the HTTP server.
 	// +optional
 	path?: string @go(Path) @protobuf(1,bytes,opt)
@@ -2971,7 +3038,7 @@ import (
 
 #enumURIScheme:
 	#URISchemeHTTP |
-	#URISchemeHTTPS
+		#URISchemeHTTPS
 
 // URISchemeHTTP means that the scheme used will be http://
 #URISchemeHTTP: #URIScheme & "HTTP"
@@ -2981,6 +3048,7 @@ import (
 
 // TCPSocketAction describes an action based on opening a socket
 #TCPSocketAction: {
+
 	// Number or name of the port to access on the container.
 	// Number must be in the range 1 to 65535.
 	// Name must be an IANA_SVC_NAME.
@@ -2993,6 +3061,7 @@ import (
 
 // GRPCAction specifies an action involving a GRPC service.
 #GRPCAction: {
+
 	// Port number of the gRPC service. Number must be in the range 1 to 65535.
 	port: int32 @go(Port) @protobuf(1,bytes,opt)
 
@@ -3007,6 +3076,7 @@ import (
 
 // ExecAction describes a "run in container" action.
 #ExecAction: {
+
 	// Command is the command line to execute inside the container, the working directory for the
 	// command  is root ('/') in the container's filesystem. The command is simply exec'd, it is
 	// not run inside a shell, so traditional shell instructions ('|', etc) won't work. To use
@@ -3019,6 +3089,7 @@ import (
 
 // SleepAction describes a "sleep" action.
 #SleepAction: {
+
 	// Seconds is the number of seconds to sleep.
 	seconds: int64 @go(Seconds) @protobuf(1,bytes,opt)
 }
@@ -3074,8 +3145,8 @@ import (
 
 #enumPullPolicy:
 	#PullAlways |
-	#PullNever |
-	#PullIfNotPresent
+		#PullNever |
+		#PullIfNotPresent
 
 // PullAlways means that kubelet always attempts to pull the latest image. Container will fail If the pull fails.
 #PullAlways: #PullPolicy & "Always"
@@ -3091,7 +3162,7 @@ import (
 
 #enumResourceResizeRestartPolicy:
 	#NotRequired |
-	#RestartContainer
+		#RestartContainer
 
 // 'NotRequired' means Kubernetes will try to resize the container
 // without restarting it, if possible. Kubernetes may however choose to
@@ -3107,6 +3178,7 @@ import (
 
 // ContainerResizePolicy represents resource resize policy for the container.
 #ContainerResizePolicy: {
+
 	// Name of the resource to which this resource resize policy applies.
 	// Supported values: cpu, memory.
 	resourceName: #ResourceName @go(ResourceName) @protobuf(1,bytes,opt,casttype=ResourceName)
@@ -3122,7 +3194,7 @@ import (
 
 #enumPreemptionPolicy:
 	#PreemptLowerPriority |
-	#PreemptNever
+		#PreemptNever
 
 // PreemptLowerPriority means that pod can preempt other pods with lower priority.
 #PreemptLowerPriority: #PreemptionPolicy & "PreemptLowerPriority"
@@ -3136,7 +3208,7 @@ import (
 
 #enumTerminationMessagePolicy:
 	#TerminationMessageReadFile |
-	#TerminationMessageFallbackToLogsOnError
+		#TerminationMessageFallbackToLogsOnError
 
 // TerminationMessageReadFile is the default behavior and will set the container status message to
 // the contents of the container's terminationMessagePath when the container exits.
@@ -3152,6 +3224,7 @@ import (
 
 // Adds and removes POSIX capabilities from running containers.
 #Capabilities: {
+
 	// Added capabilities
 	// +optional
 	// +listType=atomic
@@ -3165,6 +3238,7 @@ import (
 
 // ResourceRequirements describes the compute resource requirements.
 #ResourceRequirements: {
+
 	// Limits describes the maximum amount of compute resources allowed.
 	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +optional
@@ -3194,6 +3268,7 @@ import (
 
 // VolumeResourceRequirements describes the storage resource requirements for a volume.
 #VolumeResourceRequirements: {
+
 	// Limits describes the maximum amount of compute resources allowed.
 	// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
 	// +optional
@@ -3209,6 +3284,7 @@ import (
 
 // ResourceClaim references one entry in PodSpec.ResourceClaims.
 #ResourceClaim: {
+
 	// Name must match the name of one entry in pod.spec.resourceClaims of
 	// the Pod where this field is used. It makes that resource available
 	// inside a container.
@@ -3227,6 +3303,7 @@ import (
 
 // A single application container that you want to run within a pod.
 #Container: {
+
 	// Name of the container specified as a DNS_LABEL.
 	// Each container in a pod must have a unique name (DNS_LABEL).
 	// Cannot be updated.
@@ -3456,6 +3533,7 @@ import (
 // ProbeHandler defines a specific action that should be taken in a probe.
 // One and only one of the fields must be specified.
 #ProbeHandler: {
+
 	// Exec specifies a command to execute in the container.
 	// +optional
 	exec?: #ExecAction @go(Exec,*ExecAction) @protobuf(1,bytes,opt)
@@ -3476,6 +3554,7 @@ import (
 // LifecycleHandler defines a specific action that should be taken in a lifecycle
 // hook. One and only one of the fields, except TCPSocket must be specified.
 #LifecycleHandler: {
+
 	// Exec specifies a command to execute in the container.
 	// +optional
 	exec?: #ExecAction @go(Exec,*ExecAction) @protobuf(1,bytes,opt)
@@ -3501,70 +3580,70 @@ import (
 
 #enumSignal:
 	#SIGABRT |
-	#SIGALRM |
-	#SIGBUS |
-	#SIGCHLD |
-	#SIGCLD |
-	#SIGCONT |
-	#SIGFPE |
-	#SIGHUP |
-	#SIGILL |
-	#SIGINT |
-	#SIGIO |
-	#SIGIOT |
-	#SIGKILL |
-	#SIGPIPE |
-	#SIGPOLL |
-	#SIGPROF |
-	#SIGPWR |
-	#SIGQUIT |
-	#SIGSEGV |
-	#SIGSTKFLT |
-	#SIGSTOP |
-	#SIGSYS |
-	#SIGTERM |
-	#SIGTRAP |
-	#SIGTSTP |
-	#SIGTTIN |
-	#SIGTTOU |
-	#SIGURG |
-	#SIGUSR1 |
-	#SIGUSR2 |
-	#SIGVTALRM |
-	#SIGWINCH |
-	#SIGXCPU |
-	#SIGXFSZ |
-	#SIGRTMIN |
-	#SIGRTMINPLUS1 |
-	#SIGRTMINPLUS2 |
-	#SIGRTMINPLUS3 |
-	#SIGRTMINPLUS4 |
-	#SIGRTMINPLUS5 |
-	#SIGRTMINPLUS6 |
-	#SIGRTMINPLUS7 |
-	#SIGRTMINPLUS8 |
-	#SIGRTMINPLUS9 |
-	#SIGRTMINPLUS10 |
-	#SIGRTMINPLUS11 |
-	#SIGRTMINPLUS12 |
-	#SIGRTMINPLUS13 |
-	#SIGRTMINPLUS14 |
-	#SIGRTMINPLUS15 |
-	#SIGRTMAXMINUS14 |
-	#SIGRTMAXMINUS13 |
-	#SIGRTMAXMINUS12 |
-	#SIGRTMAXMINUS11 |
-	#SIGRTMAXMINUS10 |
-	#SIGRTMAXMINUS9 |
-	#SIGRTMAXMINUS8 |
-	#SIGRTMAXMINUS7 |
-	#SIGRTMAXMINUS6 |
-	#SIGRTMAXMINUS5 |
-	#SIGRTMAXMINUS4 |
-	#SIGRTMAXMINUS3 |
-	#SIGRTMAXMINUS2 |
-	#SIGRTMAXMINUS1 |
-	#SIGRTMAX
+		#SIGALRM |
+		#SIGBUS |
+		#SIGCHLD |
+		#SIGCLD |
+		#SIGCONT |
+		#SIGFPE |
+		#SIGHUP |
+		#SIGILL |
+		#SIGINT |
+		#SIGIO |
+		#SIGIOT |
+		#SIGKILL |
+		#SIGPIPE |
+		#SIGPOLL |
+		#SIGPROF |
+		#SIGPWR |
+		#SIGQUIT |
+		#SIGSEGV |
+		#SIGSTKFLT |
+		#SIGSTOP |
+		#SIGSYS |
+		#SIGTERM |
+		#SIGTRAP |
+		#SIGTSTP |
+		#SIGTTIN |
+		#SIGTTOU |
+		#SIGURG |
+		#SIGUSR1 |
+		#SIGUSR2 |
+		#SIGVTALRM |
+		#SIGWINCH |
+		#SIGXCPU |
+		#SIGXFSZ |
+		#SIGRTMIN |
+		#SIGRTMINPLUS1 |
+		#SIGRTMINPLUS2 |
+		#SIGRTMINPLUS3 |
+		#SIGRTMINPLUS4 |
+		#SIGRTMINPLUS5 |
+		#SIGRTMINPLUS6 |
+		#SIGRTMINPLUS7 |
+		#SIGRTMINPLUS8 |
+		#SIGRTMINPLUS9 |
+		#SIGRTMINPLUS10 |
+		#SIGRTMINPLUS11 |
+		#SIGRTMINPLUS12 |
+		#SIGRTMINPLUS13 |
+		#SIGRTMINPLUS14 |
+		#SIGRTMINPLUS15 |
+		#SIGRTMAXMINUS14 |
+		#SIGRTMAXMINUS13 |
+		#SIGRTMAXMINUS12 |
+		#SIGRTMAXMINUS11 |
+		#SIGRTMAXMINUS10 |
+		#SIGRTMAXMINUS9 |
+		#SIGRTMAXMINUS8 |
+		#SIGRTMAXMINUS7 |
+		#SIGRTMAXMINUS6 |
+		#SIGRTMAXMINUS5 |
+		#SIGRTMAXMINUS4 |
+		#SIGRTMAXMINUS3 |
+		#SIGRTMAXMINUS2 |
+		#SIGRTMAXMINUS1 |
+		#SIGRTMAX
 
 #SIGABRT:         #Signal & "SIGABRT"
 #SIGALRM:         #Signal & "SIGALRM"
@@ -3636,6 +3715,7 @@ import (
 // events. For the PostStart and PreStop lifecycle handlers, management of the container blocks
 // until the action is complete, unless the container process fails, in which case the handler is aborted.
 #Lifecycle: {
+
 	// PostStart is called immediately after a container is created. If the handler fails,
 	// the container is terminated and restarted according to its restart policy.
 	// Other management of the container blocks until the hook completes.
@@ -3666,8 +3746,8 @@ import (
 
 #enumConditionStatus:
 	#ConditionTrue |
-	#ConditionFalse |
-	#ConditionUnknown
+		#ConditionFalse |
+		#ConditionUnknown
 
 #ConditionTrue:    #ConditionStatus & "True"
 #ConditionFalse:   #ConditionStatus & "False"
@@ -3675,6 +3755,7 @@ import (
 
 // ContainerStateWaiting is a waiting state of a container.
 #ContainerStateWaiting: {
+
 	// (brief) reason the container is not yet running.
 	// +optional
 	reason?: string @go(Reason) @protobuf(1,bytes,opt)
@@ -3686,6 +3767,7 @@ import (
 
 // ContainerStateRunning is a running state of a container.
 #ContainerStateRunning: {
+
 	// Time at which the container was last (re-)started
 	// +optional
 	startedAt?: metav1.#Time @go(StartedAt) @protobuf(1,bytes,opt)
@@ -3693,6 +3775,7 @@ import (
 
 // ContainerStateTerminated is a terminated state of a container.
 #ContainerStateTerminated: {
+
 	// Exit status from the last termination of the container
 	exitCode: int32 @go(ExitCode) @protobuf(1,varint,opt)
 
@@ -3725,6 +3808,7 @@ import (
 // Only one of its members may be specified.
 // If none of them is specified, the default one is ContainerStateWaiting.
 #ContainerState: {
+
 	// Details about a waiting container
 	// +optional
 	waiting?: #ContainerStateWaiting @go(Waiting,*ContainerStateWaiting) @protobuf(1,bytes,opt)
@@ -3740,6 +3824,7 @@ import (
 
 // ContainerStatus contains details for the current status of this container.
 #ContainerStatus: {
+
 	// Name is a DNS_LABEL representing the unique name of the container.
 	// Each container in a pod must have a unique name across all container types.
 	// Cannot be updated.
@@ -3841,6 +3926,7 @@ import (
 
 // ResourceStatus represents the status of a single resource allocated to a Pod.
 #ResourceStatus: {
+
 	// Name of the resource. Must be unique within the pod and in case of non-DRA resource, match one of the resources from the pod spec.
 	// For DRA resources, the value must be "claim:<claim_name>/<request>".
 	// When this status is reported about a container, the "claim_name" and "request" must match one of the claims of this container.
@@ -3860,8 +3946,8 @@ import (
 
 #enumResourceHealthStatus:
 	#ResourceHealthStatusHealthy |
-	#ResourceHealthStatusUnhealthy |
-	#ResourceHealthStatusUnknown
+		#ResourceHealthStatusUnhealthy |
+		#ResourceHealthStatusUnknown
 
 #ResourceHealthStatusHealthy:   #ResourceHealthStatus & "Healthy"
 #ResourceHealthStatusUnhealthy: #ResourceHealthStatus & "Unhealthy"
@@ -3883,6 +3969,7 @@ import (
 // ResourceHealth represents the health of a resource. It has the latest device health information.
 // This is a part of KEP https://kep.k8s.io/4680.
 #ResourceHealth: {
+
 	// ResourceID is the unique identifier of the resource. See the ResourceID type for more information.
 	resourceID: #ResourceID @go(ResourceID) @protobuf(1,bytes,opt)
 
@@ -3907,6 +3994,7 @@ import (
 
 // ContainerUser represents user identity information
 #ContainerUser: {
+
 	// Linux holds user identity information initially attached to the first process of the containers in Linux.
 	// Note that the actual running identity can be changed if the process has enough privilege to do so.
 	// +optional
@@ -3915,6 +4003,7 @@ import (
 
 // LinuxContainerUser represents user identity information in Linux containers
 #LinuxContainerUser: {
+
 	// UID is the primary uid initially attached to the first process in the container
 	uid: int64 @go(UID) @protobuf(1,varint)
 
@@ -3933,10 +4022,10 @@ import (
 
 #enumPodPhase:
 	#PodPending |
-	#PodRunning |
-	#PodSucceeded |
-	#PodFailed |
-	#PodUnknown
+		#PodRunning |
+		#PodSucceeded |
+		#PodFailed |
+		#PodUnknown
 
 // PodPending means the pod has been accepted by the system, but one or more of the containers
 // has not been started. This includes time before being bound to a node, as well as time spent
@@ -3965,14 +4054,14 @@ import (
 
 #enumPodConditionType:
 	#ContainersReady |
-	#PodInitialized |
-	#PodReady |
-	#PodScheduled |
-	#DisruptionTarget |
-	#PodReadyToStartContainers |
-	#PodResizePending |
-	#PodResizeInProgress |
-	#AllContainersRestarting
+		#PodInitialized |
+		#PodReady |
+		#PodScheduled |
+		#DisruptionTarget |
+		#PodReadyToStartContainers |
+		#PodResizePending |
+		#PodResizeInProgress |
+		#AllContainersRestarting
 
 // ContainersReady indicates whether all containers in the pod are ready.
 #ContainersReady: #PodConditionType & "ContainersReady"
@@ -4045,6 +4134,7 @@ import (
 
 // PodCondition contains details for the current condition of this pod.
 #PodCondition: {
+
 	// Type is the type of the condition.
 	// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#pod-conditions
 	type: #PodConditionType @go(Type) @protobuf(1,bytes,opt,casttype=PodConditionType)
@@ -4080,8 +4170,8 @@ import (
 
 #enumPodResizeStatus:
 	#PodResizeStatusInProgress |
-	#PodResizeStatusDeferred |
-	#PodResizeStatusInfeasible
+		#PodResizeStatusDeferred |
+		#PodResizeStatusInfeasible
 
 // Pod resources resize has been accepted by node and is being actuated.
 #PodResizeStatusInProgress: #PodResizeStatus & "InProgress"
@@ -4094,6 +4184,7 @@ import (
 
 // VolumeMountStatus shows status of volume mounts.
 #VolumeMountStatus: {
+
 	// Name corresponds to the name of the original VolumeMount.
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
@@ -4119,6 +4210,7 @@ import (
 // VolumeStatus represents the status of a mounted volume.
 // At most one of its members must be specified.
 #VolumeStatus: {
+
 	// image represents an OCI object (a container image or artifact) pulled and mounted on the kubelet's host machine.
 	// +featureGate=ImageVolumeWithDigest
 	// +optional
@@ -4127,6 +4219,7 @@ import (
 
 // ImageVolumeStatus represents the image-based volume status.
 #ImageVolumeStatus: {
+
 	// ImageRef is the digest of the image used for this volume.
 	// It should have a value that's similar to the pod's status.containerStatuses[i].imageID.
 	// The ImageRef length should not exceed 256 characters.
@@ -4144,8 +4237,8 @@ import (
 
 #enumRestartPolicy:
 	#RestartPolicyAlways |
-	#RestartPolicyOnFailure |
-	#RestartPolicyNever
+		#RestartPolicyOnFailure |
+		#RestartPolicyNever
 
 #RestartPolicyAlways:    #RestartPolicy & "Always"
 #RestartPolicyOnFailure: #RestartPolicy & "OnFailure"
@@ -4157,8 +4250,8 @@ import (
 
 #enumContainerRestartPolicy:
 	#ContainerRestartPolicyAlways |
-	#ContainerRestartPolicyNever |
-	#ContainerRestartPolicyOnFailure
+		#ContainerRestartPolicyNever |
+		#ContainerRestartPolicyOnFailure
 
 #ContainerRestartPolicyAlways:    #ContainerRestartPolicy & "Always"
 #ContainerRestartPolicyNever:     #ContainerRestartPolicy & "Never"
@@ -4166,6 +4259,7 @@ import (
 
 // ContainerRestartRule describes how a container exit is handled.
 #ContainerRestartRule: {
+
 	// Specifies the action taken on a container exit if the requirements
 	// are satisfied. The only possible value is "Restart" to restart the
 	// container.
@@ -4184,7 +4278,7 @@ import (
 
 #enumContainerRestartRuleAction:
 	#ContainerRestartRuleActionRestart |
-	#ContainerRestartRuleActionRestartAllContainers
+		#ContainerRestartRuleActionRestartAllContainers
 
 #ContainerRestartRuleActionRestart:              #ContainerRestartRuleAction & "Restart"
 #ContainerRestartRuleActionRestartAllContainers: #ContainerRestartRuleAction & "RestartAllContainers"
@@ -4192,6 +4286,7 @@ import (
 // ContainerRestartRuleOnExitCodes describes the condition
 // for handling an exited container based on its exit codes.
 #ContainerRestartRuleOnExitCodes: {
+
 	// Represents the relationship between the container exit code(s) and the
 	// specified values. Possible values are:
 	// - In: the requirement is satisfied if the container exit code is in the
@@ -4214,7 +4309,7 @@ import (
 
 #enumContainerRestartRuleOnExitCodesOperator:
 	#ContainerRestartRuleOnExitCodesOpIn |
-	#ContainerRestartRuleOnExitCodesOpNotIn
+		#ContainerRestartRuleOnExitCodesOpNotIn
 
 #ContainerRestartRuleOnExitCodesOpIn:    #ContainerRestartRuleOnExitCodesOperator & "In"
 #ContainerRestartRuleOnExitCodesOpNotIn: #ContainerRestartRuleOnExitCodesOperator & "NotIn"
@@ -4225,9 +4320,9 @@ import (
 
 #enumDNSPolicy:
 	#DNSClusterFirstWithHostNet |
-	#DNSClusterFirst |
-	#DNSDefault |
-	#DNSNone
+		#DNSClusterFirst |
+		#DNSDefault |
+		#DNSNone
 
 // DNSClusterFirstWithHostNet indicates that the pod should use cluster DNS
 // first, if it is available, then fall back on the default
@@ -4257,6 +4352,7 @@ import (
 // by the node selector terms.
 // +structType=atomic
 #NodeSelector: {
+
 	// Required. A list of node selector terms. The terms are ORed.
 	// +listType=atomic
 	nodeSelectorTerms: [...#NodeSelectorTerm] @go(NodeSelectorTerms,[]NodeSelectorTerm) @protobuf(1,bytes,rep)
@@ -4267,6 +4363,7 @@ import (
 // The TopologySelectorTerm type implements a subset of the NodeSelectorTerm.
 // +structType=atomic
 #NodeSelectorTerm: {
+
 	// A list of node selector requirements by node's labels.
 	// +optional
 	// +listType=atomic
@@ -4281,6 +4378,7 @@ import (
 // A node selector requirement is a selector that contains values, a key, and an operator
 // that relates the key and values.
 #NodeSelectorRequirement: {
+
 	// The label key that the selector applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -4305,11 +4403,11 @@ import (
 
 #enumNodeSelectorOperator:
 	#NodeSelectorOpIn |
-	#NodeSelectorOpNotIn |
-	#NodeSelectorOpExists |
-	#NodeSelectorOpDoesNotExist |
-	#NodeSelectorOpGt |
-	#NodeSelectorOpLt
+		#NodeSelectorOpNotIn |
+		#NodeSelectorOpExists |
+		#NodeSelectorOpDoesNotExist |
+		#NodeSelectorOpGt |
+		#NodeSelectorOpLt
 
 #NodeSelectorOpIn:           #NodeSelectorOperator & "In"
 #NodeSelectorOpNotIn:        #NodeSelectorOperator & "NotIn"
@@ -4325,6 +4423,7 @@ import (
 // This is an alpha feature and may change in the future.
 // +structType=atomic
 #TopologySelectorTerm: {
+
 	// A list of topology selector requirements by labels.
 	// +optional
 	// +listType=atomic
@@ -4334,6 +4433,7 @@ import (
 // A topology selector requirement is a selector that matches given label.
 // This is an alpha feature and may change in the future.
 #TopologySelectorLabelRequirement: {
+
 	// The label key that the selector applies to.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -4345,6 +4445,7 @@ import (
 
 // Affinity is a group of affinity scheduling rules.
 #Affinity: {
+
 	// Describes node affinity scheduling rules for the pod.
 	// +optional
 	nodeAffinity?: #NodeAffinity @go(NodeAffinity,*NodeAffinity) @protobuf(1,bytes,opt)
@@ -4360,6 +4461,7 @@ import (
 
 // Pod affinity is a group of inter pod affinity scheduling rules.
 #PodAffinity: {
+
 	// If the affinity requirements specified by this field are not met at
 	// scheduling time, the pod will not be scheduled onto the node.
 	// If the affinity requirements specified by this field cease to be met
@@ -4387,6 +4489,7 @@ import (
 
 // Pod anti affinity is a group of inter pod anti affinity scheduling rules.
 #PodAntiAffinity: {
+
 	// If the anti-affinity requirements specified by this field are not met at
 	// scheduling time, the pod will not be scheduled onto the node.
 	// If the anti-affinity requirements specified by this field cease to be met
@@ -4414,6 +4517,7 @@ import (
 
 // The weights of all of the matched WeightedPodAffinityTerm fields are added per-node to find the most preferred node(s)
 #WeightedPodAffinityTerm: {
+
 	// weight associated with matching the corresponding podAffinityTerm,
 	// in the range 1-100.
 	weight: int32 @go(Weight) @protobuf(1,varint,opt)
@@ -4429,6 +4533,7 @@ import (
 // the label with key <topologyKey> matches that of any node on which
 // a pod of the set of pods is running
 #PodAffinityTerm: {
+
 	// A label query over a set of resources, in this case pods.
 	// If it's null, this PodAffinityTerm matches with no Pods.
 	// +optional
@@ -4486,6 +4591,7 @@ import (
 
 // Node affinity is a group of node affinity scheduling rules.
 #NodeAffinity: {
+
 	// If the affinity requirements specified by this field are not met at
 	// scheduling time, the pod will not be scheduled onto the node.
 	// If the affinity requirements specified by this field cease to be met
@@ -4511,6 +4617,7 @@ import (
 // An empty preferred scheduling term matches all objects with implicit weight 0
 // (i.e. it's a no-op). A null preferred scheduling term matches no objects (i.e. is also a no-op).
 #PreferredSchedulingTerm: {
+
 	// Weight associated with matching the corresponding nodeSelectorTerm, in the range 1-100.
 	weight: int32 @go(Weight) @protobuf(1,varint,opt)
 
@@ -4521,6 +4628,7 @@ import (
 // The node this Taint is attached to has the "effect" on
 // any pod that does not tolerate the Taint.
 #Taint: {
+
 	// Required. The taint key to be applied to a node.
 	key: string @go(Key) @protobuf(1,bytes,opt)
 
@@ -4543,8 +4651,8 @@ import (
 
 #enumTaintEffect:
 	#TaintEffectNoSchedule |
-	#TaintEffectPreferNoSchedule |
-	#TaintEffectNoExecute
+		#TaintEffectPreferNoSchedule |
+		#TaintEffectNoExecute
 
 // Do not allow new pods to schedule onto the node unless they tolerate the taint,
 // but allow all pods submitted to Kubelet without going through the scheduler
@@ -4564,6 +4672,7 @@ import (
 // The pod this Toleration is attached to tolerates any taint that matches
 // the triple <key,value,effect> using the matching operator <operator>.
 #Toleration: {
+
 	// Key is the taint key that the toleration applies to. Empty means match all taint keys.
 	// If the key is empty, operator must be Exists; this combination means to match all values and all keys.
 	// +optional
@@ -4601,9 +4710,9 @@ import (
 
 #enumTolerationOperator:
 	#TolerationOpExists |
-	#TolerationOpEqual |
-	#TolerationOpLt |
-	#TolerationOpGt
+		#TolerationOpEqual |
+		#TolerationOpLt |
+		#TolerationOpGt
 
 #TolerationOpExists: #TolerationOperator & "Exists"
 #TolerationOpEqual:  #TolerationOperator & "Equal"
@@ -4612,12 +4721,14 @@ import (
 
 // PodReadinessGate contains the reference to a pod condition
 #PodReadinessGate: {
+
 	// ConditionType refers to a condition in the pod's condition list with matching type.
 	conditionType: #PodConditionType @go(ConditionType) @protobuf(1,bytes,opt,casttype=PodConditionType)
 }
 
 // PodSpec is a description of a pod.
 #PodSpec: {
+
 	// List of volumes that can be mounted by containers belonging to the pod.
 	// More info: https://kubernetes.io/docs/concepts/storage/volumes
 	// +optional
@@ -5029,6 +5140,7 @@ import (
 // the PodGroup in ResourceClaimStatus.ReservedFor rather than for individual
 // Pods.
 #PodResourceClaim: {
+
 	// Name uniquely identifies this resource claim inside the pod.
 	// This must be a DNS_LABEL.
 	name: string @go(Name) @protobuf(1,bytes)
@@ -5072,6 +5184,7 @@ import (
 // which references a ResourceClaimTemplate. It stores the generated name for
 // the corresponding ResourceClaim.
 #PodResourceClaimStatus: {
+
 	// Name uniquely identifies this resource claim inside the pod.
 	// This must match the name of an entry in pod.spec.resourceClaims,
 	// which implies that the string must be a DNS_LABEL.
@@ -5097,6 +5210,7 @@ import (
 // resource requests backed by DRA. It stores the generated name for
 // the corresponding special ResourceClaim created by the scheduler.
 #PodExtendedResourceClaimStatus: {
+
 	// RequestMappings identifies the mapping of <container, extended resource backed by DRA> to  device request
 	// in the generated ResourceClaim.
 	// +listType=atomic
@@ -5110,6 +5224,7 @@ import (
 // ContainerExtendedResourceRequest has the mapping of container name,
 // extended resource name to the device request name.
 #ContainerExtendedResourceRequest: {
+
 	// The name of the container requesting resources.
 	containerName: string @go(ContainerName) @protobuf(1,bytes)
 
@@ -5125,13 +5240,14 @@ import (
 
 #enumOSName:
 	#Linux |
-	#Windows
+		#Windows
 
 #Linux:   #OSName & "linux"
 #Windows: #OSName & "windows"
 
 // PodOS defines the OS parameters of a pod.
 #PodOS: {
+
 	// Name is the name of the operating system. The currently supported values are linux and windows.
 	// Additional value may be defined in future and can be one of:
 	// https://github.com/opencontainers/runtime-spec/blob/master/config.md#platform-specific-configuration
@@ -5141,6 +5257,7 @@ import (
 
 // PodSchedulingGate is associated to a Pod to guard its scheduling.
 #PodSchedulingGate: {
+
 	// Name of the scheduling gate.
 	// Each scheduling gate must have a unique name field.
 	name: string @go(Name) @protobuf(1,bytes,opt)
@@ -5151,6 +5268,7 @@ import (
 // Exactly one field must be specified.
 // +union
 #PodSchedulingGroup: {
+
 	// PodGroupName specifies the name of the standalone PodGroup object
 	// that represents the runtime instance of this group.
 	// Must be a DNS subdomain.
@@ -5165,7 +5283,7 @@ import (
 
 #enumUnsatisfiableConstraintAction:
 	#DoNotSchedule |
-	#ScheduleAnyway
+		#ScheduleAnyway
 
 // DoNotSchedule instructs the scheduler not to schedule the pod
 // when constraints are not satisfied.
@@ -5181,7 +5299,7 @@ import (
 
 #enumNodeInclusionPolicy:
 	#NodeInclusionPolicyIgnore |
-	#NodeInclusionPolicyHonor
+		#NodeInclusionPolicyHonor
 
 // NodeInclusionPolicyIgnore means ignore this scheduling directive when calculating pod topology spread skew.
 #NodeInclusionPolicyIgnore: #NodeInclusionPolicy & "Ignore"
@@ -5191,6 +5309,7 @@ import (
 
 // TopologySpreadConstraint specifies how to spread matching pods among the given topology.
 #TopologySpreadConstraint: {
+
 	// MaxSkew describes the degree to which pods may be unevenly distributed.
 	// When `whenUnsatisfiable=DoNotSchedule`, it is the maximum permitted difference
 	// between the number of matching pods in the target topology and the global minimum.
@@ -5319,6 +5438,7 @@ import (
 // HostAlias holds the mapping between IP and hostnames that will be injected as an entry in the
 // pod's hosts file.
 #HostAlias: {
+
 	// IP address of the host file entry.
 	// +required
 	ip: string @go(IP) @protobuf(1,bytes,opt)
@@ -5335,7 +5455,7 @@ import (
 
 #enumPodFSGroupChangePolicy:
 	#FSGroupChangeOnRootMismatch |
-	#FSGroupChangeAlways
+		#FSGroupChangeAlways
 
 // FSGroupChangeOnRootMismatch indicates that volume's ownership and permissions will be changed
 // only when permission and ownership of root directory does not match with expected
@@ -5355,7 +5475,7 @@ import (
 
 #enumSupplementalGroupsPolicy:
 	#SupplementalGroupsPolicyMerge |
-	#SupplementalGroupsPolicyStrict
+		#SupplementalGroupsPolicyStrict
 
 // SupplementalGroupsPolicyMerge means that the container's provided
 // SupplementalGroups and FsGroup (specified in SecurityContext) will be
@@ -5373,7 +5493,7 @@ import (
 
 #enumPodSELinuxChangePolicy:
 	#SELinuxChangePolicyRecursive |
-	#SELinuxChangePolicyMountOption
+		#SELinuxChangePolicyMountOption
 
 // Recursive relabeling of all Pod volumes by the container runtime.
 // This may be slow for large volumes, but allows mixing privileged and unprivileged Pods sharing the same volume on the same node.
@@ -5391,6 +5511,7 @@ import (
 // Some fields are also present in container.securityContext.  Field values of
 // container.securityContext take precedence over field values of PodSecurityContext.
 #PodSecurityContext: {
+
 	// The SELinux context to be applied to all containers.
 	// If unspecified, the container runtime will allocate a random SELinux context for each
 	// container.  May also be set in SecurityContext.  If set in
@@ -5529,6 +5650,7 @@ import (
 // Only one profile source may be set.
 // +union
 #SeccompProfile: {
+
 	// type indicates which kind of seccomp profile will be applied.
 	// Valid options are:
 	//
@@ -5552,8 +5674,8 @@ import (
 
 #enumSeccompProfileType:
 	#SeccompProfileTypeUnconfined |
-	#SeccompProfileTypeRuntimeDefault |
-	#SeccompProfileTypeLocalhost
+		#SeccompProfileTypeRuntimeDefault |
+		#SeccompProfileTypeLocalhost
 
 // SeccompProfileTypeUnconfined indicates no seccomp profile is applied (A.K.A. unconfined).
 #SeccompProfileTypeUnconfined: #SeccompProfileType & "Unconfined"
@@ -5568,6 +5690,7 @@ import (
 // AppArmorProfile defines a pod or container's AppArmor settings.
 // +union
 #AppArmorProfile: {
+
 	// type indicates which kind of AppArmor profile will be applied.
 	// Valid options are:
 	//   Localhost - a profile pre-loaded on the node.
@@ -5589,8 +5712,8 @@ import (
 
 #enumAppArmorProfileType:
 	#AppArmorProfileTypeUnconfined |
-	#AppArmorProfileTypeRuntimeDefault |
-	#AppArmorProfileTypeLocalhost
+		#AppArmorProfileTypeRuntimeDefault |
+		#AppArmorProfileTypeLocalhost
 
 // AppArmorProfileTypeUnconfined indicates that no AppArmor profile should be enforced.
 #AppArmorProfileTypeUnconfined: #AppArmorProfileType & "Unconfined"
@@ -5608,8 +5731,8 @@ import (
 
 #enumPodQOSClass:
 	#PodQOSGuaranteed |
-	#PodQOSBurstable |
-	#PodQOSBestEffort
+		#PodQOSBurstable |
+		#PodQOSBestEffort
 
 // PodQOSGuaranteed is the Guaranteed qos class.
 #PodQOSGuaranteed: #PodQOSClass & "Guaranteed"
@@ -5623,6 +5746,7 @@ import (
 // PodDNSConfig defines the DNS parameters of a pod in addition to
 // those generated from DNSPolicy.
 #PodDNSConfig: {
+
 	// A list of DNS name server IP addresses.
 	// This will be appended to the base nameservers generated from DNSPolicy.
 	// Duplicated nameservers will be removed.
@@ -5648,6 +5772,7 @@ import (
 
 // PodDNSConfigOption defines DNS resolver options of a pod.
 #PodDNSConfigOption: {
+
 	// Name is this DNS resolver option's name.
 	// Required.
 	name?: string @go(Name) @protobuf(1,bytes,opt)
@@ -5659,6 +5784,7 @@ import (
 
 // PodIP represents a single IP address allocated to the pod.
 #PodIP: {
+
 	// IP is the IP address assigned to the pod
 	// +required
 	ip: string @go(IP) @protobuf(1,bytes,opt)
@@ -5666,6 +5792,7 @@ import (
 
 // HostIP represents a single IP address allocated to the host.
 #HostIP: {
+
 	// IP is the IP address assigned to the host
 	// +required
 	ip: string @go(IP) @protobuf(1,bytes,opt)
@@ -5676,6 +5803,7 @@ import (
 // to Container and allows separate documentation for the fields of EphemeralContainer.
 // When a new field is added to Container it must be added here as well.
 #EphemeralContainerCommon: {
+
 	// Name of the ephemeral container specified as a DNS_LABEL.
 	// This name must be unique among all containers, init containers and ephemeral containers.
 	name: string @go(Name) @protobuf(1,bytes,opt)
@@ -5881,6 +6009,7 @@ import (
 // state of a system, especially if the node that hosts the pod cannot contact the control
 // plane.
 #PodStatus: {
+
 	// If set, this represents the .metadata.generation that the pod status was set based upon.
 	// The PodObservedGenerationTracking feature gate must be enabled to use this field.
 	// +optional
@@ -6121,6 +6250,7 @@ import (
 
 // PodTemplateSpec describes the data a pod should have when created from a template
 #PodTemplateSpec: {
+
 	// Standard object's metadata.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
 	// +optional
@@ -6162,6 +6292,7 @@ import (
 
 // ReplicationControllerSpec is the specification of a replication controller.
 #ReplicationControllerSpec: {
+
 	// Replicas is the number of desired replicas.
 	// This is a pointer to distinguish between explicit zero and unspecified.
 	// Defaults to 1.
@@ -6201,6 +6332,7 @@ import (
 // ReplicationControllerStatus represents the current status of a replication
 // controller.
 #ReplicationControllerStatus: {
+
 	// Replicas is the most recently observed number of replicas.
 	// More info: https://kubernetes.io/docs/concepts/workloads/controllers/replicationcontroller#what-is-a-replicationcontroller
 	replicas: int32 @go(Replicas) @protobuf(1,varint,opt)
@@ -6242,6 +6374,7 @@ import (
 
 // ReplicationControllerCondition describes the state of a replication controller at a certain point.
 #ReplicationControllerCondition: {
+
 	// Type of replication controller condition.
 	type: #ReplicationControllerConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ReplicationControllerConditionType)
 
@@ -6307,7 +6440,7 @@ import (
 
 #enumServiceAffinity:
 	#ServiceAffinityClientIP |
-	#ServiceAffinityNone
+		#ServiceAffinityNone
 
 // ServiceAffinityClientIP is the Client IP based.
 #ServiceAffinityClientIP: #ServiceAffinity & "ClientIP"
@@ -6319,6 +6452,7 @@ import (
 
 // SessionAffinityConfig represents the configurations of session affinity.
 #SessionAffinityConfig: {
+
 	// clientIP contains the configurations of Client IP based session affinity.
 	// +optional
 	clientIP?: #ClientIPConfig @go(ClientIP,*ClientIPConfig) @protobuf(1,bytes,opt)
@@ -6326,6 +6460,7 @@ import (
 
 // ClientIPConfig represents the configurations of Client IP based session affinity.
 #ClientIPConfig: {
+
 	// timeoutSeconds specifies the seconds of ClientIP type session sticky time.
 	// The value must be >0 && <=86400(for 1 day) if ServiceAffinity == "ClientIP".
 	// Default value is 10800(for 3 hours).
@@ -6339,9 +6474,9 @@ import (
 
 #enumServiceType:
 	#ServiceTypeClusterIP |
-	#ServiceTypeNodePort |
-	#ServiceTypeLoadBalancer |
-	#ServiceTypeExternalName
+		#ServiceTypeNodePort |
+		#ServiceTypeLoadBalancer |
+		#ServiceTypeExternalName
 
 // ServiceTypeClusterIP means a service will only be accessible inside the
 // cluster, via the cluster IP.
@@ -6368,7 +6503,7 @@ import (
 
 #enumServiceInternalTrafficPolicy:
 	#ServiceInternalTrafficPolicyCluster |
-	#ServiceInternalTrafficPolicyLocal
+		#ServiceInternalTrafficPolicyLocal
 
 // ServiceInternalTrafficPolicyCluster routes traffic to all endpoints.
 #ServiceInternalTrafficPolicyCluster: #ServiceInternalTrafficPolicy & "Cluster"
@@ -6392,9 +6527,9 @@ import (
 
 #enumServiceExternalTrafficPolicy:
 	#ServiceExternalTrafficPolicyCluster |
-	#ServiceExternalTrafficPolicyLocal |
-	#ServiceExternalTrafficPolicyTypeLocal |
-	#ServiceExternalTrafficPolicyTypeCluster
+		#ServiceExternalTrafficPolicyLocal |
+		#ServiceExternalTrafficPolicyTypeLocal |
+		#ServiceExternalTrafficPolicyTypeCluster
 
 // ServiceExternalTrafficPolicyCluster routes traffic to all endpoints.
 #ServiceExternalTrafficPolicyCluster: #ServiceExternalTrafficPolicy & "Cluster"
@@ -6445,6 +6580,7 @@ import (
 
 // ServiceStatus represents the current status of a service.
 #ServiceStatus: {
+
 	// LoadBalancer contains the current status of the load-balancer,
 	// if one is present.
 	// +optional
@@ -6461,6 +6597,7 @@ import (
 
 // LoadBalancerStatus represents the status of a load-balancer.
 #LoadBalancerStatus: {
+
 	// Ingress is a list containing ingress points for the load-balancer.
 	// Traffic intended for the service should be sent to these ingress points.
 	// +optional
@@ -6471,6 +6608,7 @@ import (
 // LoadBalancerIngress represents the status of a load-balancer ingress point:
 // traffic intended for the service should be sent to an ingress point.
 #LoadBalancerIngress: {
+
 	// IP is set for load-balancer ingress points that are IP based
 	// (typically GCE or OpenStack load-balancers)
 	// +optional
@@ -6504,8 +6642,8 @@ import (
 
 #enumIPFamily:
 	#IPv4Protocol |
-	#IPv6Protocol |
-	#IPFamilyUnknown
+		#IPv6Protocol |
+		#IPFamilyUnknown
 
 // IPv4Protocol indicates that this IP is IPv4 protocol
 #IPv4Protocol: #IPFamily & "IPv4"
@@ -6522,8 +6660,8 @@ import (
 
 #enumIPFamilyPolicy:
 	#IPFamilyPolicySingleStack |
-	#IPFamilyPolicyPreferDualStack |
-	#IPFamilyPolicyRequireDualStack
+		#IPFamilyPolicyPreferDualStack |
+		#IPFamilyPolicyRequireDualStack
 
 // IPFamilyPolicySingleStack indicates that this service is required to have a single IPFamily.
 // The IPFamily assigned is based on the default IPFamily used by the cluster
@@ -6553,6 +6691,7 @@ import (
 
 // ServiceSpec describes the attributes that a user creates on a service.
 #ServiceSpec: {
+
 	// The list of ports that are exposed by this service.
 	// More info: https://kubernetes.io/docs/concepts/services-networking/service/#virtual-ips-and-service-proxies
 	// +patchMergeKey=port
@@ -6797,6 +6936,7 @@ import (
 
 // ServicePort contains information on service's port.
 #ServicePort: {
+
 	// The name of this port within the service. This must be a DNS_LABEL.
 	// All ports within a ServiceSpec must have unique names. When considering
 	// the endpoints for a Service, this must match the 'name' field in the
@@ -7005,6 +7145,7 @@ import (
 //
 // Deprecated: This API is deprecated in v1.33+.
 #EndpointSubset: {
+
 	// IP addresses which offer the related ports that are marked as ready. These endpoints
 	// should be considered safe for load balancers and clients to utilize.
 	// +optional
@@ -7028,6 +7169,7 @@ import (
 // Deprecated: This API is deprecated in v1.33+.
 // +structType=atomic
 #EndpointAddress: {
+
 	// The IP of this endpoint.
 	// May not be loopback (127.0.0.0/8 or ::1), link-local (169.254.0.0/16 or fe80::/10),
 	// or link-local multicast (224.0.0.0/24 or ff02::/16).
@@ -7050,6 +7192,7 @@ import (
 // Deprecated: This API is deprecated in v1.33+.
 // +structType=atomic
 #EndpointPort: {
+
 	// The name of this port.  This must match the 'name' field in the
 	// corresponding ServicePort.
 	// Must be a DNS_LABEL.
@@ -7101,6 +7244,7 @@ import (
 
 // NodeSpec describes the attributes that a node is created with.
 #NodeSpec: {
+
 	// PodCIDR represents the pod IP range assigned to the node.
 	// +optional
 	podCIDR?: string @go(PodCIDR) @protobuf(1,bytes,opt)
@@ -7140,6 +7284,7 @@ import (
 // NodeConfigSource specifies a source of node configuration. Exactly one subfield (excluding metadata) must be non-nil.
 // This API is deprecated since 1.22
 #NodeConfigSource: {
+
 	// ConfigMap is a reference to a Node's ConfigMap
 	configMap?: #ConfigMapNodeConfigSource @go(ConfigMap,*ConfigMapNodeConfigSource) @protobuf(2,bytes,opt)
 }
@@ -7147,6 +7292,7 @@ import (
 // ConfigMapNodeConfigSource contains the information to reference a ConfigMap as a config source for the Node.
 // This API is deprecated since 1.22: https://git.k8s.io/enhancements/keps/sig-node/281-dynamic-kubelet-configuration
 #ConfigMapNodeConfigSource: {
+
 	// Namespace is the metadata.namespace of the referenced ConfigMap.
 	// This field is required in all cases.
 	namespace: string @go(Namespace) @protobuf(1,bytes,opt)
@@ -7172,12 +7318,14 @@ import (
 
 // DaemonEndpoint contains information about a single Daemon endpoint.
 #DaemonEndpoint: {
+
 	// Port number of the given endpoint.
 	Port: int32 @protobuf(1,varint,opt)
 }
 
 // NodeDaemonEndpoints lists ports opened by daemons running on the Node.
 #NodeDaemonEndpoints: {
+
 	// Endpoint on which Kubelet is listening.
 	// +optional
 	kubeletEndpoint?: #DaemonEndpoint @go(KubeletEndpoint) @protobuf(1,bytes,opt)
@@ -7185,6 +7333,7 @@ import (
 
 // NodeRuntimeHandlerFeatures is a set of features implemented by the runtime handler.
 #NodeRuntimeHandlerFeatures: {
+
 	// RecursiveReadOnlyMounts is set to true if the runtime handler supports RecursiveReadOnlyMounts.
 	// +optional
 	recursiveReadOnlyMounts?: bool @go(RecursiveReadOnlyMounts,*bool) @protobuf(1,varint,opt)
@@ -7196,6 +7345,7 @@ import (
 
 // NodeRuntimeHandler is a set of runtime handler information.
 #NodeRuntimeHandler: {
+
 	// Runtime handler name.
 	// Empty for the default runtime handler.
 	// +optional
@@ -7210,6 +7360,7 @@ import (
 // The features contained in the NodeFeatures should depend only on the cri implementation
 // independent of runtime handlers.
 #NodeFeatures: {
+
 	// SupplementalGroupsPolicy is set to true if the runtime supports SupplementalGroupsPolicy and ContainerUser.
 	// +optional
 	supplementalGroupsPolicy?: bool @go(SupplementalGroupsPolicy,*bool) @protobuf(1,varint,opt)
@@ -7217,6 +7368,7 @@ import (
 
 // NodeSystemInfo is a set of ids/uuids to uniquely identify the node.
 #NodeSystemInfo: {
+
 	// MachineID reported by the node. For unique machine identification
 	// in the cluster this field is preferred. Learn more from man(5)
 	// machine-id: http://man7.org/linux/man-pages/man5/machine-id.5.html
@@ -7257,6 +7409,7 @@ import (
 
 // NodeSwapStatus represents swap memory information.
 #NodeSwapStatus: {
+
 	// Total amount of swap memory in bytes.
 	// +optional
 	capacity?: int64 @go(Capacity,*int64) @protobuf(1,varint,opt)
@@ -7264,6 +7417,7 @@ import (
 
 // NodeConfigStatus describes the status of the config assigned by Node.Spec.ConfigSource.
 #NodeConfigStatus: {
+
 	// Assigned reports the checkpointed config the node will try to use.
 	// When Node.Spec.ConfigSource is updated, the node checkpoints the associated
 	// config payload to local disk, along with a record indicating intended
@@ -7314,6 +7468,7 @@ import (
 
 // NodeStatus is information about the current status of a node.
 #NodeStatus: {
+
 	// Capacity represents the total resources of a node.
 	// More info: https://kubernetes.io/docs/reference/node/node-status/#capacity
 	// +optional
@@ -7405,6 +7560,7 @@ import (
 
 // AttachedVolume describes a volume attached to a node
 #AttachedVolume: {
+
 	// Name of the attached volume
 	name: #UniqueVolumeName @go(Name) @protobuf(1,bytes,rep)
 
@@ -7416,6 +7572,7 @@ import (
 // Node annotation with key scheduler.alpha.kubernetes.io/preferAvoidPods and
 // will eventually become a field of NodeStatus.
 #AvoidPods: {
+
 	// Bounded-sized list of signatures of pods that should avoid this node, sorted
 	// in timestamp order from oldest to newest. Size of the slice is unspecified.
 	// +optional
@@ -7425,6 +7582,7 @@ import (
 
 // Describes a class of pods that should avoid this node.
 #PreferAvoidPodsEntry: {
+
 	// The class of pods.
 	podSignature: #PodSignature @go(PodSignature) @protobuf(1,bytes,opt)
 
@@ -7444,6 +7602,7 @@ import (
 // Describes the class of pods that should avoid this node.
 // Exactly one field should be set.
 #PodSignature: {
+
 	// Reference to controller whose pods should avoid this node.
 	// +optional
 	podController?: metav1.#OwnerReference @go(PodController,*metav1.OwnerReference) @protobuf(1,bytes,opt)
@@ -7451,6 +7610,7 @@ import (
 
 // Describe a container image
 #ContainerImage: {
+
 	// Names by which this image is known.
 	// e.g. ["kubernetes.example/hyperkube:v1.0.7", "cloud-vendor.registry.example/cloud-vendor/hyperkube:v1.0.7"]
 	// +optional
@@ -7467,8 +7627,8 @@ import (
 
 #enumNodePhase:
 	#NodePending |
-	#NodeRunning |
-	#NodeTerminated
+		#NodeRunning |
+		#NodeTerminated
 
 // NodePending means the node has been created/added by the system, but not configured.
 #NodePending: #NodePhase & "Pending"
@@ -7483,10 +7643,10 @@ import (
 
 #enumNodeConditionType:
 	#NodeReady |
-	#NodeMemoryPressure |
-	#NodeDiskPressure |
-	#NodePIDPressure |
-	#NodeNetworkUnavailable
+		#NodeMemoryPressure |
+		#NodeDiskPressure |
+		#NodePIDPressure |
+		#NodeNetworkUnavailable
 
 // NodeReady means kubelet is healthy and ready to accept pods.
 #NodeReady: #NodeConditionType & "Ready"
@@ -7505,6 +7665,7 @@ import (
 
 // NodeCondition contains condition information for a node.
 #NodeCondition: {
+
 	// Type of node condition.
 	type: #NodeConditionType @go(Type) @protobuf(1,bytes,opt,casttype=NodeConditionType)
 
@@ -7532,10 +7693,10 @@ import (
 
 #enumNodeAddressType:
 	#NodeHostName |
-	#NodeInternalIP |
-	#NodeExternalIP |
-	#NodeInternalDNS |
-	#NodeExternalDNS
+		#NodeInternalIP |
+		#NodeExternalIP |
+		#NodeInternalDNS |
+		#NodeExternalDNS
 
 // NodeHostName identifies a name of the node. Although every node can be assumed
 // to have a NodeAddress of this type, its exact syntax and semantics are not
@@ -7578,6 +7739,7 @@ import (
 
 // NodeAddress contains information for the node's address.
 #NodeAddress: {
+
 	// Node address type, one of Hostname, ExternalIP or InternalIP.
 	type: #NodeAddressType @go(Type) @protobuf(1,bytes,opt,casttype=NodeAddressType)
 
@@ -7590,25 +7752,25 @@ import (
 
 #enumResourceName:
 	#ResourceCPU |
-	#ResourceMemory |
-	#ResourceStorage |
-	#ResourceEphemeralStorage |
-	#ResourcePods |
-	#ResourceServices |
-	#ResourceReplicationControllers |
-	#ResourceQuotas |
-	#ResourceSecrets |
-	#ResourceConfigMaps |
-	#ResourcePersistentVolumeClaims |
-	#ResourceServicesNodePorts |
-	#ResourceServicesLoadBalancers |
-	#ResourceRequestsCPU |
-	#ResourceRequestsMemory |
-	#ResourceRequestsStorage |
-	#ResourceRequestsEphemeralStorage |
-	#ResourceLimitsCPU |
-	#ResourceLimitsMemory |
-	#ResourceLimitsEphemeralStorage
+		#ResourceMemory |
+		#ResourceStorage |
+		#ResourceEphemeralStorage |
+		#ResourcePods |
+		#ResourceServices |
+		#ResourceReplicationControllers |
+		#ResourceQuotas |
+		#ResourceSecrets |
+		#ResourceConfigMaps |
+		#ResourcePersistentVolumeClaims |
+		#ResourceServicesNodePorts |
+		#ResourceServicesLoadBalancers |
+		#ResourceRequestsCPU |
+		#ResourceRequestsMemory |
+		#ResourceRequestsStorage |
+		#ResourceRequestsEphemeralStorage |
+		#ResourceLimitsCPU |
+		#ResourceLimitsMemory |
+		#ResourceLimitsEphemeralStorage
 
 // CPU, in cores. (500m = .5 cores)
 #ResourceCPU: #ResourceName & "cpu"
@@ -7680,6 +7842,7 @@ import (
 
 // NamespaceSpec describes the attributes on a Namespace.
 #NamespaceSpec: {
+
 	// Finalizers is an opaque list of values that must be empty to permanently remove object from storage.
 	// More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
 	// +optional
@@ -7689,6 +7852,7 @@ import (
 
 // NamespaceStatus is information about the current status of a Namespace.
 #NamespaceStatus: {
+
 	// Phase is the current lifecycle phase of the namespace.
 	// More info: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
 	// +optional
@@ -7708,7 +7872,7 @@ import (
 
 #enumNamespacePhase:
 	#NamespaceActive |
-	#NamespaceTerminating
+		#NamespaceTerminating
 
 // NamespaceActive means the namespace is available for use in the system
 #NamespaceActive: #NamespacePhase & "Active"
@@ -7724,10 +7888,10 @@ import (
 
 #enumNamespaceConditionType:
 	#NamespaceDeletionDiscoveryFailure |
-	#NamespaceDeletionContentFailure |
-	#NamespaceDeletionGVParsingFailure |
-	#NamespaceContentRemaining |
-	#NamespaceFinalizersRemaining
+		#NamespaceDeletionContentFailure |
+		#NamespaceDeletionGVParsingFailure |
+		#NamespaceContentRemaining |
+		#NamespaceFinalizersRemaining
 
 // NamespaceDeletionDiscoveryFailure contains information about namespace deleter errors during resource discovery.
 #NamespaceDeletionDiscoveryFailure: #NamespaceConditionType & "NamespaceDeletionDiscoveryFailure"
@@ -7746,6 +7910,7 @@ import (
 
 // NamespaceCondition contains details about state of namespace.
 #NamespaceCondition: {
+
 	// Type of namespace controller condition.
 	type: #NamespaceConditionType @go(Type) @protobuf(1,bytes,opt,casttype=NamespaceConditionType)
 
@@ -7816,6 +7981,7 @@ import (
 // Preconditions must be fulfilled before an operation (update, delete, etc.) is carried out.
 // +k8s:openapi-gen=false
 #Preconditions: {
+
 	// Specifies the target UID.
 	// +optional
 	uid?: types.#UID @go(UID,*types.UID) @protobuf(1,bytes,opt,casttype=k8s.io/apimachinery/pkg/types.UID)
@@ -8031,6 +8197,7 @@ import (
 // +k8s:deepcopy-gen:interfaces=k8s.io/apimachinery/pkg/runtime.Object
 // +structType=atomic
 #ObjectReference: {
+
 	// Kind of the referent.
 	// More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	// +optional
@@ -8087,6 +8254,7 @@ import (
 // For example, ServiceReferences for admission registration: https://github.com/kubernetes/api/blob/release-1.17/admissionregistration/v1/types.go#L533 .
 // +structType=atomic
 #LocalObjectReference: {
+
 	// Name of the referent.
 	// This field is effectively required, but due to backwards compatibility is
 	// allowed to be empty. Instances of this type with an empty value here are
@@ -8117,6 +8285,7 @@ import (
 // For example, ServiceReferences for admission registration: https://github.com/kubernetes/api/blob/release-1.17/admissionregistration/v1/types.go#L533 .
 // +structType=atomic
 #TypedLocalObjectReference: {
+
 	// APIGroup is the group for the resource being referenced.
 	// If APIGroup is not specified, the specified Kind must be in the core API group.
 	// For any other third-party types, APIGroup is required.
@@ -8141,6 +8310,7 @@ import (
 
 // EventSource contains information for an event.
 #EventSource: {
+
 	// Component from which the event is generated.
 	// +optional
 	component?: string @go(Component) @protobuf(1,bytes,opt)
@@ -8231,6 +8401,7 @@ import (
 // EventSeries contain information on series of events, i.e. thing that was/is happening
 // continuously for some time.
 #EventSeries: {
+
 	// Number of occurrences in this series up to the last heartbeat time
 	count?: int32 @go(Count) @protobuf(1,varint)
 
@@ -8260,8 +8431,8 @@ import (
 
 #enumLimitType:
 	#LimitTypePod |
-	#LimitTypeContainer |
-	#LimitTypePersistentVolumeClaim
+		#LimitTypeContainer |
+		#LimitTypePersistentVolumeClaim
 
 // Limit that applies to all pods in a namespace
 #LimitTypePod: #LimitType & "Pod"
@@ -8274,6 +8445,7 @@ import (
 
 // LimitRangeItem defines a min/max usage limit for any resource that matches on kind.
 #LimitRangeItem: {
+
 	// Type of resource that this limit applies to.
 	type: #LimitType @go(Type) @protobuf(1,bytes,opt,casttype=LimitType)
 
@@ -8300,6 +8472,7 @@ import (
 
 // LimitRangeSpec defines a min/max usage limit for resources that match on kind.
 #LimitRangeSpec: {
+
 	// Limits is the list of LimitRangeItem objects that are enforced.
 	// +listType=atomic
 	limits: [...#LimitRangeItem] @go(Limits,[]LimitRangeItem) @protobuf(1,bytes,rep)
@@ -8401,12 +8574,12 @@ import (
 
 #enumResourceQuotaScope:
 	#ResourceQuotaScopeTerminating |
-	#ResourceQuotaScopeNotTerminating |
-	#ResourceQuotaScopeBestEffort |
-	#ResourceQuotaScopeNotBestEffort |
-	#ResourceQuotaScopePriorityClass |
-	#ResourceQuotaScopeCrossNamespacePodAffinity |
-	#ResourceQuotaScopeVolumeAttributesClass
+		#ResourceQuotaScopeNotTerminating |
+		#ResourceQuotaScopeBestEffort |
+		#ResourceQuotaScopeNotBestEffort |
+		#ResourceQuotaScopePriorityClass |
+		#ResourceQuotaScopeCrossNamespacePodAffinity |
+		#ResourceQuotaScopeVolumeAttributesClass
 
 // Match all pod objects where spec.activeDeadlineSeconds >=0
 #ResourceQuotaScopeTerminating: #ResourceQuotaScope & "Terminating"
@@ -8431,6 +8604,7 @@ import (
 
 // ResourceQuotaSpec defines the desired hard limits to enforce for Quota.
 #ResourceQuotaSpec: {
+
 	// hard is the set of desired hard limits for each named resource.
 	// More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
 	// +optional
@@ -8453,6 +8627,7 @@ import (
 // by the scoped-resource selector requirements.
 // +structType=atomic
 #ScopeSelector: {
+
 	// A list of scope selector requirements by scope of the resources.
 	// +optional
 	// +listType=atomic
@@ -8462,6 +8637,7 @@ import (
 // A scoped-resource selector requirement is a selector that contains values, a scope name, and an operator
 // that relates the scope name and values.
 #ScopedResourceSelectorRequirement: {
+
 	// The name of the scope that the selector applies to.
 	scopeName: #ResourceQuotaScope @go(ScopeName) @protobuf(1,bytes,opt)
 
@@ -8485,9 +8661,9 @@ import (
 
 #enumScopeSelectorOperator:
 	#ScopeSelectorOpIn |
-	#ScopeSelectorOpNotIn |
-	#ScopeSelectorOpExists |
-	#ScopeSelectorOpDoesNotExist
+		#ScopeSelectorOpNotIn |
+		#ScopeSelectorOpExists |
+		#ScopeSelectorOpDoesNotExist
 
 #ScopeSelectorOpIn:           #ScopeSelectorOperator & "In"
 #ScopeSelectorOpNotIn:        #ScopeSelectorOperator & "NotIn"
@@ -8496,6 +8672,7 @@ import (
 
 // ResourceQuotaStatus defines the enforced hard limits and observed use.
 #ResourceQuotaStatus: {
+
 	// Hard is the set of enforced hard limits for each named resource.
 	// More info: https://kubernetes.io/docs/concepts/policy/resource-quotas/
 	// +optional
@@ -8584,13 +8761,13 @@ import (
 
 #enumSecretType:
 	#SecretTypeOpaque |
-	#SecretTypeServiceAccountToken |
-	#SecretTypeDockercfg |
-	#SecretTypeDockerConfigJson |
-	#SecretTypeBasicAuth |
-	#SecretTypeSSHAuth |
-	#SecretTypeTLS |
-	#SecretTypeBootstrapToken
+		#SecretTypeServiceAccountToken |
+		#SecretTypeDockercfg |
+		#SecretTypeDockerConfigJson |
+		#SecretTypeBasicAuth |
+		#SecretTypeSSHAuth |
+		#SecretTypeTLS |
+		#SecretTypeBootstrapToken
 
 // SecretTypeOpaque is the default. Arbitrary user-defined data
 #SecretTypeOpaque: #SecretType & "Opaque"
@@ -8753,6 +8930,7 @@ import (
 
 // Information about the condition of a component.
 #ComponentCondition: {
+
 	// Type of condition for a component.
 	// Valid value: "Healthy"
 	type: #ComponentConditionType @go(Type) @protobuf(1,bytes,opt,casttype=ComponentConditionType)
@@ -8808,6 +8986,7 @@ import (
 // DownwardAPIVolumeSource represents a volume containing downward API info.
 // Downward API volumes support ownership management and SELinux relabeling.
 #DownwardAPIVolumeSource: {
+
 	// Items is a list of downward API volume file
 	// +optional
 	// +listType=atomic
@@ -8829,6 +9008,7 @@ import (
 
 // DownwardAPIVolumeFile represents information to create the file containing the pod field
 #DownwardAPIVolumeFile: {
+
 	// Required: Path is  the relative path name of the file to be created. Must not be absolute or contain the '..' path. Must be utf-8 encoded. The first item of the relative path must not start with '..'
 	path: string @go(Path) @protobuf(1,bytes,opt)
 
@@ -8855,6 +9035,7 @@ import (
 // Note that this is identical to a downwardAPI volume source without the default
 // mode.
 #DownwardAPIProjection: {
+
 	// Items is a list of DownwardAPIVolume file
 	// +optional
 	// +listType=atomic
@@ -8865,6 +9046,7 @@ import (
 // Some fields are present in both SecurityContext and PodSecurityContext.  When both
 // are set, the values in SecurityContext take precedence.
 #SecurityContext: {
+
 	// The capabilities to add/drop when running containers.
 	// Defaults to the default set of capabilities granted by the container runtime.
 	// Note that this field cannot be set when spec.os.name is windows.
@@ -8960,7 +9142,7 @@ import (
 
 #enumProcMountType:
 	#DefaultProcMount |
-	#UnmaskedProcMount
+		#UnmaskedProcMount
 
 // DefaultProcMount uses the container runtime defaults for readonly and masked
 // paths for /proc.  Most container runtimes mask certain paths in /proc to avoid
@@ -8974,6 +9156,7 @@ import (
 
 // SELinuxOptions are the labels to be applied to the container
 #SELinuxOptions: {
+
 	// User is a SELinux user label that applies to the container.
 	// +optional
 	user?: string @go(User) @protobuf(1,bytes,opt)
@@ -8993,6 +9176,7 @@ import (
 
 // WindowsSecurityContextOptions contain Windows-specific options and credentials.
 #WindowsSecurityContextOptions: {
+
 	// GMSACredentialSpecName is the name of the GMSA credential spec to use.
 	// +optional
 	gmsaCredentialSpecName?: string @go(GMSACredentialSpecName,*string) @protobuf(1,bytes,opt)
@@ -9045,6 +9229,7 @@ import (
 
 // Sysctl defines a kernel parameter to be set
 #Sysctl: {
+
 	// Name of a property to set
 	name: string @go(Name) @protobuf(1,bytes,opt)
 
@@ -9102,6 +9287,7 @@ import (
 
 // PortStatus represents the error condition of a service port
 #PortStatus: {
+
 	// Port is the port number of the service port of which status is recorded here
 	port: int32 @go(Port) @protobuf(1,varint,opt)
 
@@ -9129,7 +9315,7 @@ import (
 
 #enumLoadBalancerIPMode:
 	#LoadBalancerIPModeVIP |
-	#LoadBalancerIPModeProxy
+		#LoadBalancerIPModeProxy
 
 // LoadBalancerIPModeVIP indicates that traffic is delivered to the node with
 // the destination set to the load-balancer's IP and port.
@@ -9141,6 +9327,7 @@ import (
 
 // ImageVolumeSource represents a image volume resource.
 #ImageVolumeSource: {
+
 	// Required: Image or artifact reference to be used.
 	// Behaves in the same way as pod.spec.containers[*].image.
 	// Pull secrets will be assembled in the same way as for the container image by looking up node credentials, SA image pull secrets, and pod spec image pull secrets.
@@ -9161,6 +9348,7 @@ import (
 
 // NodeAllocatableResourceClaimStatus describes the status of node allocatable resources allocated via DRA.
 #NodeAllocatableResourceClaimStatus: {
+
 	// ResourceClaimName is the resource claim referenced by the pod that resulted in this node allocatable resource allocation.
 	// +required
 	resourceClaimName: string @go(ResourceClaimName) @protobuf(1,bytes,opt)
